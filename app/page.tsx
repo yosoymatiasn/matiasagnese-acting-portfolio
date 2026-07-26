@@ -1,148 +1,127 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent } from "react";
 
-const profile = {
+const actor = {
   name: "Matías",
-  role: "Actor · New York / Los Angeles",
-  intro: "Dramatic presence. Quiet intensity. A leading man built for the close-up.",
-  bio: "Matías is a bilingual actor with a grounded, commanding screen presence. Equally at home in elevated drama, thrillers, and character-driven work, he brings warmth beneath restraint—and the sense that there is always more happening behind the eyes.",
-  stats: ["6′2″", "Dark brown hair", "Brown eyes", "English · Spanish"],
+  location: "New York / Los Angeles",
   email: "hello@matiasactor.com",
+  bio: "A bilingual actor drawn to characters who carry more than they say. Matías brings a quiet physical authority to drama, thrillers, and character-led work.",
+  details: ["6′2″", "English / Spanish", "Local hire: NYC + LA"],
 };
 
-const credits = [
-  { title: "The Long Way Home", type: "Feature Film", role: "Lead", company: "Independent" },
-  { title: "Glass Houses", type: "Television", role: "Guest Star", company: "Streaming Series" },
-  { title: "The Tempest", type: "Theatre", role: "Ferdinand", company: "Repertory Theatre" },
-];
-
-const training = [
-  "On-Camera Scene Study · Studio Name",
-  "Meisner Technique · Teacher Name",
-  "Voice & Speech · Coach Name",
-  "Stage Combat · Unarmed",
+const resumeGroups = [
+  { label: "Film", note: "Selected credits available on request" },
+  { label: "Television", note: "Selected credits available on request" },
+  { label: "Theatre", note: "Selected credits available on request" },
+  { label: "Training", note: "Full training history in résumé" },
 ];
 
 export default function Home() {
-  const [sent, setSent] = useState(false);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function sendInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(`Portfolio inquiry from ${data.get("name")}`);
-    const body = encodeURIComponent(
-      `${data.get("message")}\n\nFrom: ${data.get("name")}\nEmail: ${data.get("email")}`,
-    );
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setSent(true);
+    const subject = encodeURIComponent(`Inquiry from ${data.get("name")}`);
+    const body = encodeURIComponent(`${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`);
+    window.location.href = `mailto:${actor.email}?subject=${subject}&body=${body}`;
   }
 
   return (
-    <main>
-      <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Matías, home">
-          MATÍAS<span>.</span>
-        </a>
+    <main id="top">
+      <header>
+        <a href="#top" className="nameplate" aria-label="Matías, top of page">MATÍAS</a>
         <nav aria-label="Primary navigation">
+          <a href="#work">Work</a>
           <a href="#about">About</a>
-          <a href="#resume">Résumé</a>
-          <a href="#reel">Reel</a>
-          <a className="nav-contact" href="#contact">Contact</a>
+          <a href="#contact">Contact</a>
         </nav>
       </header>
 
-      <section className="hero" id="top">
-        <div className="hero-copy">
-          <p className="eyebrow">{profile.role}</p>
-          <h1>{profile.name}</h1>
-          <p className="hero-intro">{profile.intro}</p>
-          <div className="hero-actions">
-            <a className="button button-light" href="#reel">Watch reel <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href="#resume">View résumé <span aria-hidden="true">↓</span></a>
-          </div>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="portrait" role="img" aria-label="Headshot of Matías—image to be supplied">
+          <span>PORTRAIT / 01</span>
+          <p>Your headshot goes here</p>
         </div>
-        <div className="headshot" role="img" aria-label="Headshot placeholder for Matías">
-          <div className="headshot-glow" />
-          <div className="headshot-placeholder">
-            <span>HEADSHOT</span>
-            <small>Replace with portrait</small>
-          </div>
-          <p className="vertical-mark">ACTOR · NYC / LA</p>
+        <div className="hero-type">
+          <p className="kicker">ACTOR — {actor.location}</p>
+          <h1 id="hero-title"><span>MA</span><span>TÍ</span><span>AS</span></h1>
+          <a className="reel-link" href="#reel"><span>Watch reel</span><b aria-hidden="true">▶</b></a>
         </div>
-        <p className="scroll-cue">Scroll to discover <span aria-hidden="true">↓</span></p>
+        <p className="availability">AVAILABLE FOR FILM / TELEVISION / STAGE</p>
       </section>
 
-      <section className="about section" id="about">
-        <p className="section-index">01 / About</p>
-        <div>
-          <p className="pull-quote">“Strength without noise.<br />Presence without effort.”</p>
-          <p className="bio">{profile.bio}</p>
-          <div className="stats" aria-label="Actor details">
-            {profile.stats.map((stat) => <span key={stat}>{stat}</span>)}
-          </div>
+      <section className="statement" id="about">
+        <p className="folio">02</p>
+        <p className="statement-copy">
+          Dramatic weight.<br />
+          <span>Human scale.</span>
+        </p>
+        <div className="bio-block">
+          <p>{actor.bio}</p>
+          <ul aria-label="Actor details">
+            {actor.details.map((detail) => <li key={detail}>{detail}</li>)}
+          </ul>
         </div>
       </section>
 
-      <section className="resume section" id="resume">
-        <div className="section-heading">
-          <div>
-            <p className="section-index">02 / Selected work</p>
-            <h2>Résumé</h2>
-          </div>
-          <a className="download-link" href="#contact">Request full résumé <span aria-hidden="true">↗</span></a>
+      <section className="work" id="work">
+        <div className="work-heading">
+          <p className="folio">03</p>
+          <h2>Work</h2>
+          <p>Résumé</p>
         </div>
-        <div className="credits" role="table" aria-label="Selected acting credits">
-          {credits.map((credit) => (
-            <div className="credit" role="row" key={credit.title}>
-              <div role="cell"><strong>{credit.title}</strong><span>{credit.type}</span></div>
-              <span role="cell">{credit.role}</span>
-              <span role="cell">{credit.company}</span>
+        <div className="resume-list">
+          {resumeGroups.map((group, index) => (
+            <div className="resume-row" key={group.label}>
+              <span>0{index + 1}</span>
+              <h3>{group.label}</h3>
+              <p>{group.note}</p>
             </div>
           ))}
         </div>
-        <div className="training">
-          <h3>Training & skills</h3>
-          <div>{training.map((item) => <p key={item}>{item}</p>)}</div>
-        </div>
+        <a className="plain-link" href={`mailto:${actor.email}?subject=${encodeURIComponent("Résumé request")}`}>
+          Request full résumé <span aria-hidden="true">↗</span>
+        </a>
       </section>
 
-      <section className="reel section" id="reel">
-        <p className="section-index">03 / On screen</p>
-        <div className="section-heading reel-heading">
-          <h2>Demo reel</h2>
-          <p>Selected dramatic and commercial work · 2:14</p>
-        </div>
-        <div className="video-placeholder">
-          <div className="frame-corners" aria-hidden="true" />
-          <button type="button" aria-label="Demo reel placeholder—replace with your video link">
-            <span className="play-icon" aria-hidden="true">▶</span>
-            <span>PLAY REEL</span>
+      <section className="reel" id="reel">
+        <div className="reel-screen">
+          <p>REEL / 02:14</p>
+          <button type="button" aria-label="Demo reel placeholder">
+            <span aria-hidden="true">▶</span>
+            PLAY
           </button>
-          <p>VIDEO EMBED PLACEHOLDER</p>
+          <small>Embed your reel here</small>
         </div>
       </section>
 
-      <section className="contact section" id="contact">
-        <div className="contact-copy">
-          <p className="section-index">04 / Contact</p>
-          <h2>Let’s make<br />something <em>memorable.</em></h2>
-          <p>For auditions, representation, and production inquiries.</p>
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <section className="contact" id="contact">
+        <p className="folio">04</p>
+        <div className="contact-intro">
+          <h2>Let’s talk.</h2>
+          <a href={`mailto:${actor.email}`}>{actor.email}</a>
         </div>
-        <form onSubmit={handleSubmit}>
-          <label>Name<input name="name" type="text" autoComplete="name" required placeholder="Your name" /></label>
-          <label>Email<input name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></label>
-          <label>Message<textarea name="message" required rows={4} placeholder="Tell me about the project..." /></label>
-          <button className="button button-dark" type="submit">Send inquiry <span aria-hidden="true">↗</span></button>
-          {sent && <p className="form-note" role="status">Your email app should open with the message ready to send.</p>}
+        <form onSubmit={sendInquiry}>
+          <label>
+            <span>Name</span>
+            <input name="name" required autoComplete="name" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="email" required type="email" autoComplete="email" />
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" required rows={3} />
+          </label>
+          <button type="submit">Send <span aria-hidden="true">↗</span></button>
         </form>
       </section>
 
       <footer>
-        <a className="wordmark" href="#top">MATÍAS<span>.</span></a>
-        <p>Actor · New York / Los Angeles</p>
-        <p>© {new Date().getFullYear()} Matías</p>
+        <p>MATÍAS — ACTOR</p>
+        <p>{actor.location}</p>
+        <a href="#top">Back to top ↑</a>
       </footer>
     </main>
   );
