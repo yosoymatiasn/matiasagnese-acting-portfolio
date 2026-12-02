@@ -1,98 +1,76 @@
-# vinext-starter
+# MATIAS AGNESE — Acting Portfolio
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+A small, mobile-first portfolio built with Next.js, React, TypeScript, and CSS.
 
-## Prerequisites
+## Start the site
 
-- Node.js `>=22.13.0`
-
-## Quick Start
+You need Node.js 22.13 or newer.
 
 ```bash
+nvm use
 npm install
 npm run dev
+```
+
+Then open the local URL shown in the terminal.
+
+Before committing a larger change, run:
+
+```bash
 npm run build
+npm run lint
 ```
 
-This starter does not use `wrangler.jsonc`.
+## Where things live
 
-## Included Shape
+```text
+app/
+  page.tsx              Home page
+  about/page.tsx        About page
+  resume/page.tsx       Résumé page
+  contact/page.tsx      Contact page and email form
+  layout.tsx            Fonts and site metadata
+  globals.css           Shared visual styles and responsive rules
 
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+components/
+  site-header.tsx       Navigation and mobile menu
+  site-footer.tsx       Footer and profile links
+  headshots.tsx         Accessible headshot viewer and downloads
 
-## Workspace Auth Headers
+data/
+  portfolio.ts          Bio, links, headshots, credits, and other editable content
 
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
-
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
+public/                 Headshots, favicon, and social preview images
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+## Common edits
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
+- Change biography, credits, contact details, navigation, or social links in
+  `data/portfolio.ts`.
+- Replace a headshot in `public/`, then update `heroImages` in
+  `data/portfolio.ts`. Use a compressed WebP (around 1200px wide) for `src`
+  and the original JPEG for `downloadSrc`. The `position` value controls
+  its crop (horizontal, vertical).
+- The homepage plays a silent placeholder reel while `featuredScene.src` is empty.
+  When the SVU footage is ready, put the MP4 in `public/` and set
+  `featuredScene.src` (for example `/svu-scene.mp4`). Set `poster` to a still from
+  the clip and `captions` to an English WebVTT file. The section automatically
+  switches to the scene title and uses the real clip and still.
+- Contact links open the visitor’s email app. Update the direct and agent
+  addresses in `data/portfolio.ts`.
+- Change page structure in the relevant `page.tsx` file.
+- Change colors, spacing, typography, or responsive behavior in
+  `app/globals.css`.
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
+The remaining configuration and worker files support the local build and Sites
+runtime. You generally will not need to edit them.
 
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
+## Design and maintenance
 
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
+The homepage leads with three portraits; the center is the focal point. Charcoal,
+warm white, restrained typography, and quiet transitions carry across all pages.
+Keep the homepage concise and let the headshots speak. No promotional tagline.
 
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
-
-## Useful Commands
-
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
-
-## Learn More
-
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+You can ask Codex for changes or edit the content file yourself; there is no
+separate admin interface. Save a file while the dev server runs to see the update.
+This checkout is the working preview; publishing is a separate step.

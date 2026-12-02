@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
-
-const display = Cormorant_Garamond({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
+import { SiteHeader } from "../components/site-header";
+import { SiteFooter } from "../components/site-footer";
 
 const sans = Inter({
   variable: "--font-sans",
@@ -16,26 +12,31 @@ const sans = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://matias-acting-portfolio.yosoymatiasn.chatgpt.site"),
-  title: "Matías Agnese · Actor",
-  description: "Matías is a bilingual actor based in New York and Los Angeles.",
+  title: "MATIAS AGNESE · Actor",
+  description: "MATIAS AGNESE is a bilingual actor based in New York and Los Angeles.",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
   openGraph: {
-    title: "Matías Agnese · Actor",
+    title: "MATIAS AGNESE · Actor",
     description: "Actor — New York / Los Angeles",
-    images: [{ url: "/og-v3.png", width: 1200, height: 630, alt: "Matías Agnese — Actor" }],
+    images: [{ url: "/reel/headshots-poster.jpg", width: 960, height: 540, alt: "MATIAS AGNESE — Actor" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Matías Agnese · Actor",
+    title: "MATIAS AGNESE · Actor",
     description: "Actor — New York / Los Angeles",
-    images: ["/og-v3.png"],
+    images: ["/reel/headshots-poster.jpg"],
   },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${display.variable} ${sans.variable}`}>{children}</body>
+      <body className={sans.variable}>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <SiteHeader />
+        <main id="main-content" tabIndex={-1}>{children}</main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }
