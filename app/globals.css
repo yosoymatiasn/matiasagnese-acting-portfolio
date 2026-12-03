@@ -144,14 +144,16 @@ h1 { font-weight: 400; }
   justify-content: center;
   align-items: center;
   min-height: 48px;
-  padding: 0 18px;
+  font-size: .9375rem;
+}
+.hero-links .hero-primary {
+  padding: 0 22px;
   border: 1px solid var(--accent);
   border-radius: 6px;
-  font-size: .9375rem;
   font-weight: 500;
+  color: #191714;
+  background: var(--accent);
 }
-.hero-links .hero-primary { color: #191714; background: var(--accent); }
-.hero-links .hero-reel { color: var(--ink); border-color: #8e7f6b; }
 .hero-social { margin-top: 8px; color: var(--muted); }
 .hero-social a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
 .headshot-dialog { margin: auto; width: min(880px, calc(100vw - 32px)); max-width: none; max-height: calc(100svh - 32px); padding: 0; border: 1px solid var(--line); color: var(--ink); background: var(--paper); }
@@ -245,7 +247,6 @@ dd { margin: 0; text-align: right; font-size: .875rem; }
   .portrait:hover img { filter: saturate(1) brightness(1.05); }
   .portrait:hover .portrait-plus { background: #fff8ee; color: var(--paper); }
   .text-link:hover { text-decoration-color: currentColor; }
-  .hero-links .hero-reel:hover { background: #282521; }
   .hero-links .hero-primary:hover { color: #191714; background: #e0c6a8; }
   .viewer-thumbnails button:hover { opacity: 1; }
 }

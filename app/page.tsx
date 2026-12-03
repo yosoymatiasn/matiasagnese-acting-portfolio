@@ -22,8 +22,9 @@ export default function Home() {
           </dl>
           <p className="hero-intro">{portfolio.introduction}</p>
           <div className="hero-links">
-            <Link href="/resume" className="hero-primary">View résumé</Link>
-            <a href="#on-screen" className="hero-reel">Watch reel</a>
+            <Link href="/contact" className="hero-primary">Contact</Link>
+            <Link href="/resume" className="text-link">View résumé</Link>
+            <a href="#on-screen" className="text-link">Watch reel</a>
           </div>
           <div className="hero-social" aria-label="Social and casting profiles">
             {portfolio.socialLinks.map((link) => (
