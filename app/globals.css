@@ -90,14 +90,13 @@ main:focus { outline: none; }
 .portrait-crop {
   position: absolute;
   top: 34%;
-  left: var(--portrait-anchor, 50%);
+  left: 50%;
   width: calc(var(--portrait-image-width) * var(--portrait-scale, 1));
   aspect-ratio: var(--portrait-aspect-ratio, 3 / 4);
   transform-origin: var(--portrait-eye-x) var(--portrait-eye-y);
   transform:
     translate(calc(-1 * var(--portrait-eye-x)), calc(-1 * var(--portrait-eye-y)))
     rotate(var(--portrait-rotation, 0deg));
-  transition: left var(--portrait-motion), transform var(--portrait-motion);
   pointer-events: none;
   filter: saturate(var(--portrait-saturation, .84)) brightness(var(--portrait-brightness, 1));
 }
@@ -494,14 +493,6 @@ dd { margin: 0; text-align: right; font-size: .875rem; }
   }
   .hero-photos:has(.portrait:last-child[data-featured="true"]) {
     grid-template-columns: var(--portrait-tap-edge) var(--portrait-tap-edge) var(--portrait-expanded);
-  }
-  .portrait:first-child[data-featured="true"] {
-    --portrait-anchor: calc(50% - var(--portrait-tap-edge) - var(--portrait-gap));
-    --portrait-rotation: 0deg;
-  }
-  .portrait:last-child[data-featured="true"] {
-    --portrait-anchor: calc(50% + var(--portrait-tap-edge) + var(--portrait-gap));
-    --portrait-rotation: 0deg;
   }
   .hero-links .primary-button, .hero-links .secondary-button { padding-inline: 12px; }
   .page-shell { padding: 38px 24px 64px; }
