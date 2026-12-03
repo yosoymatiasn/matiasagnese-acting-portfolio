@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --paper: #151615;
@@ -11,7 +19,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans), Arial, sans-serif; font-size: 1rem; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Figtree", Arial, sans-serif; font-size: 1rem; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -101,7 +109,7 @@ h1 { font-weight: 400; }
   max-width: 9ch;
   font-size: clamp(3.5rem, 6.25vw, 6.25rem);
   font-weight: 500;
-  letter-spacing: -.065em;
+  letter-spacing: -.035em;
   line-height: .98;
 }
 .hero-profile { grid-area: profile; margin-top: clamp(27px, 3.2vw, 49px); }
