@@ -10,8 +10,8 @@ export const portfolio = {
   navigation: [
     { label: "About", href: "/about" },
     { label: "Résumé", href: "/resume" },
-    { label: "Contact", href: "/contact" },
   ],
+  contactLink: { label: "Contact", href: "/contact" },
   socialLinks: [
     { label: "Instagram", href: "https://www.instagram.com/hiimmatias/" },
     { label: "Actors Access", href: "https://resumes.actorsaccess.com/matiasagnese" },
