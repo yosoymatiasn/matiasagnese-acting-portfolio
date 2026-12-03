@@ -6,6 +6,7 @@ import { portfolio } from "../data/portfolio";
 
 export function Headshots() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [featured, setFeatured] = useState(1);
   const [selected, setSelected] = useState(1);
   const [open, setOpen] = useState(false);
   const photo = portfolio.heroImages[selected];
@@ -18,6 +19,10 @@ export function Headshots() {
   }, [open]);
 
   function show(index: number) {
+    if (window.matchMedia("(max-width: 700px)").matches && index !== featured) {
+      setFeatured(index);
+      return;
+    }
     setSelected(index);
     setOpen(true);
     dialog.current?.showModal();
@@ -28,16 +33,14 @@ export function Headshots() {
 
   return (
     <>
-      <div className="hero-photos" aria-label="Headshots">
+      <div className="hero-photos" role="group" aria-label="Headshots">
         {portfolio.heroImages.map((image, index) => (
-          <button type="button" className="portrait" key={image.src} onClick={() => show(index)}
+          <button type="button" className="portrait" key={image.src}
+            data-featured={index === featured} onClick={() => show(index)}
             aria-label={`View ${image.label.toLowerCase()} headshot`}>
-            <Image unoptimized src={image.src} alt="" fill priority
-              sizes={index === 1 ? "(max-width: 700px) 40vw, 42vw" : "(max-width: 700px) 28vw, 29vw"}
-              style={{ objectPosition: image.position }} />
-            <span className="portrait-caption" aria-hidden="true">
-              <span>{image.label}</span>
-              <span className="portrait-plus">+</span>
+            <span className="portrait-crop">
+              <Image unoptimized src={"heroSrc" in image ? image.heroSrc : image.src} alt="" fill priority
+                sizes="(max-width: 700px) 75vw, 42vw" />
             </span>
           </button>
         ))}
@@ -54,7 +57,8 @@ export function Headshots() {
             <button type="button" onClick={() => dialog.current?.close()} autoFocus>Close</button>
           </div>
           <div className="viewer-image">
-            <Image unoptimized src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 90vw, 70vw" />
+            <Image unoptimized src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 90vw, 70vw"
+              style={{ objectFit: "contain" }} />
           </div>
           <div className="viewer-thumbnails" role="group" aria-label="Choose a headshot">
             {portfolio.heroImages.map((image, index) => (

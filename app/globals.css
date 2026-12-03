@@ -15,6 +15,10 @@
   --muted: #aaa9a2;
   --accent: #c5ac8d;
   --line: #383a36;
+  --button-gold: #cfaf79;
+  --button-gold-hover: #dec193;
+  --button-charcoal: #36312c;
+  --button-charcoal-hover: #474039;
   --frame: 1320px;
 }
 * { box-sizing: border-box; }
@@ -44,63 +48,97 @@ main:focus { outline: none; }
 .home-page { max-width: 1600px; margin: auto; padding: 0 3.5vw 30px; }
 .hero {
   --hero-gap: clamp(24px, 3vw, 52px);
+  --portrait-height: clamp(clamp(460px, 42vw, 620px), calc(100svh - 116px), min(900px, 66vw));
+  /* The original right portrait sets the width limit at this zoom. */
+  --portrait-width: calc(var(--portrait-height) * .88);
   display: grid;
-  grid-template-columns: minmax(290px, .97fr) minmax(0, 2.10fr);
+  grid-template-columns: minmax(0, clamp(290px, 30vw, 420px)) minmax(0, var(--portrait-width));
   grid-template-areas: "identity photos" "profile photos";
   grid-template-rows: auto 1fr;
   column-gap: var(--hero-gap);
+  justify-content: center;
   align-items: start;
   padding: clamp(16px, 1.7vw, 26px) 0 18px;
   border-top: 1px solid var(--line);
 }
 .hero-photos {
+  --portrait-gap: 2px;
+  --portrait-image-width: calc(var(--portrait-height) * 1.2);
+  --portrait-center-fraction: .31;
+  --portrait-center-grow: .85;
+  --portrait-rest-center: clamp(30%, calc(var(--portrait-image-width) * var(--portrait-center-fraction)), 60%);
+  --portrait-motion: .5s cubic-bezier(.2,.7,.2,1);
+  position: relative;
   grid-area: photos;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 1fr);
-  gap: 6px;
-  height: clamp(550px, calc(100svh - 116px), 960px);
-  transition: grid-template-columns .55s cubic-bezier(.22,.75,.25,1);
-}
-.portrait { position: relative; min-width: 0; overflow: hidden; border: 0; padding: 0; background: #252725; }
-.portrait:focus-visible { outline-offset: -3px; z-index: 2; }
-.portrait img { object-fit: cover; filter: saturate(.84); transition: filter .4s ease, transform .55s ease; }
-.portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(0deg, rgba(9,9,8,.92), rgba(9,9,8,.24) 21%, transparent 43%);
-}
-.portrait-caption {
-  position: absolute;
-  z-index: 1;
-  inset: auto clamp(10px, 1.65vw, 26px) clamp(12px, 1.4vw, 22px);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  color: #fff8ee;
-  font-size: .875rem;
-  font-weight: 500;
-  text-align: left;
+  gap: var(--portrait-gap);
+  height: var(--portrait-height);
+  overflow: clip;
 }
-.portrait-plus {
-  display: grid;
-  place-items: center;
-  flex: 0 0 32px;
-  height: 32px;
-  border: 1px solid rgba(255,248,238,.55);
-  border-radius: 50%;
-  font-size: 1.125rem;
-  line-height: 1;
-  transition: background .2s, color .2s;
+.portrait {
+  flex: 1 1 0px;
+  min-width: 0;
+  min-height: 0;
+  clip-path: inset(0);
+  border: 0;
+  padding: 0;
+  background: #252725;
+  transition: flex-grow var(--portrait-motion), flex-basis var(--portrait-motion);
 }
-.portrait:focus-visible .portrait-plus { background: #fff8ee; color: var(--paper); }
-@media (min-width: 1100px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-photos:has(.portrait:nth-child(1):hover) { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1.17fr) minmax(0, .87fr); }
-  .hero-photos:has(.portrait:nth-child(2):hover) { grid-template-columns: minmax(0, .92fr) minmax(0, 1.48fr) minmax(0, .92fr); }
-  .hero-photos:has(.portrait:nth-child(3):hover) { grid-template-columns: minmax(0, .87fr) minmax(0, 1.17fr) minmax(0, 1.28fr); }
-  .portrait:hover img { transform: scale(1.025); }
+.portrait:focus-visible { outline-offset: -3px; z-index: 2; }
+/* Each button clips its image to a different slice of the same aligned frame. */
+.portrait-crop {
+  position: absolute;
+  top: 34%;
+  left: var(--portrait-anchor, 50%);
+  width: calc(var(--portrait-image-width) * var(--portrait-scale, 1));
+  aspect-ratio: var(--portrait-aspect-ratio, 3 / 4);
+  transform-origin: var(--portrait-eye-x) var(--portrait-eye-y);
+  transform:
+    translate(calc(-1 * var(--portrait-eye-x)), calc(-1 * var(--portrait-eye-y)))
+    rotate(var(--portrait-rotation, 0deg));
+  transition: left var(--portrait-motion), transform var(--portrait-motion);
+  pointer-events: none;
+  filter: saturate(var(--portrait-saturation, .84)) brightness(var(--portrait-brightness, 1));
+}
+.portrait-crop img { object-fit: cover; }
+/* Register each source photo to the center shot's eye midpoint and angle. */
+.portrait:first-child {
+  /* The hero image adds 96 pixels to the left of the original 1200-pixel photo. */
+  --portrait-aspect-ratio: 1296 / 1600;
+  --portrait-eye-x: 48.74074%;
+  --portrait-eye-y: 24.61%;
+  --portrait-scale: .97632;
+  --portrait-rotation: 16.36deg;
+  --portrait-saturation: .68;
+  --portrait-brightness: .84;
+}
+.portrait:nth-child(2) {
+  flex-grow: var(--portrait-center-grow);
+  /* Subtract the center's share of the remaining space to get the intended resting width. */
+  flex-basis: calc(var(--portrait-rest-center) -
+    (100% - 2 * var(--portrait-gap) - var(--portrait-rest-center)) * var(--portrait-center-grow) / 2);
+  --portrait-eye-x: 44.81%;
+  --portrait-eye-y: 25.99%;
+}
+.portrait:last-child {
+  --portrait-eye-x: 51.08%;
+  --portrait-eye-y: 32.33%;
+  --portrait-scale: .775;
+  --portrait-rotation: -1.21deg;
+  --portrait-saturation: .76;
+  --portrait-brightness: .94;
+}
+@media (width > 700px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait:nth-child(2):hover { flex-grow: calc(var(--portrait-center-grow) + .8); }
+  /* The shared eye line puts the two nose tips at different points in the frame. */
+  .portrait:first-child:hover { flex-grow: 1.76; }
+  .portrait:last-child:hover { flex-grow: 2.13; }
+  /* Give the active side room to expand while keeping the images registered. */
+  .hero-photos:has(.portrait:is(:first-child, :last-child):hover) .portrait:nth-child(2) {
+    flex-grow: 1;
+    flex-basis: 0px;
+  }
 }
 .eyebrow { margin: 0 0 20px; color: var(--accent); font-size: .875rem; font-weight: 400; letter-spacing: .13em; text-transform: uppercase; }
 h1 { font-weight: 400; }
@@ -124,7 +162,7 @@ h1 { font-weight: 400; }
 }
 .hero-facts div { display: block; border: 0; padding: 0; }
 .hero-facts dt { color: var(--muted); font-size: .875rem; margin-bottom: 4px; }
-.hero-facts dd, .hero-facts .text-link {
+.hero-facts dd {
   text-align: left;
   font-size: clamp(.9375rem, 1.2vw, 1.0625rem);
   line-height: 1.4;
@@ -139,26 +177,28 @@ h1 { font-weight: 400; }
   text-wrap: pretty;
 }
 .hero-links, .hero-social { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-.hero-links { margin-top: clamp(22px, 2.4vw, 34px); }
-.hero-links a {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 48px;
-  font-size: .9375rem;
-}
-.primary-button {
+.hero-links { margin-top: clamp(22px, 2.4vw, 34px); gap: 8px; }
+.primary-button, .secondary-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  font-size: .9375rem;
-  padding: 0 22px;
-  border: 1px solid var(--accent);
+  padding: 8px 14px;
+  border: 1px solid transparent;
   border-radius: 6px;
+  font-size: .875rem;
   font-weight: 500;
-  color: #191714;
-  background: var(--accent);
+  white-space: nowrap;
+}
+.primary-button {
+  padding-inline: 20px;
+  background: var(--button-gold);
+  color: #151311;
+  font-weight: 600;
+}
+.secondary-button {
+  background: var(--button-charcoal);
+  color: var(--ink);
 }
 .hero-social { margin-top: 8px; color: var(--muted); }
 .hero-social a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
@@ -169,7 +209,6 @@ h1 { font-weight: 400; }
 .viewer-bar button, .viewer-bar a { display: inline-flex; align-items: center; background: none; border: 0; padding: 10px 0; min-height: 44px; }
 .viewer-title { color: var(--accent); }
 .viewer-image { position: relative; height: min(66svh, calc(100svh - 222px), 780px); background: #101110; }
-.viewer-image img { object-fit: contain; }
 .viewer-thumbnails { display: flex; justify-content: center; gap: 10px; margin: 12px 0 3px; }
 .viewer-thumbnails button { position: relative; width: 44px; height: 50px; border: 1px solid transparent; padding: 0; opacity: .65; }
 .viewer-thumbnails button[aria-pressed="true"] { border-color: var(--accent); opacity: 1; }
@@ -249,11 +288,10 @@ dd { margin: 0; text-align: right; font-size: .875rem; }
 .reel-error a { text-decoration: underline; }
 @media (hover: hover) {
   .reel-cover:hover .reel-play-icon { background: #fff8ee; color: #151615; }
-  a:hover, .site-header nav a:hover, .hero-links a:hover, .viewer button:hover { color: var(--accent); }
-  .portrait:hover img { filter: saturate(1) brightness(1.05); }
-  .portrait:hover .portrait-plus { background: #fff8ee; color: var(--paper); }
+  a:hover, .site-header nav a:hover, .viewer button:hover { color: var(--accent); }
   .text-link:hover { text-decoration-color: currentColor; }
-  .primary-button:hover { color: #191714; background: #e0c6a8; }
+  .primary-button:hover { color: #151311; background: var(--button-gold-hover); }
+  .secondary-button:hover { color: var(--ink); background: var(--button-charcoal-hover); }
   .viewer-thumbnails button:hover { opacity: 1; }
 }
 @media (max-width: 900px) {
@@ -263,7 +301,8 @@ dd { margin: 0; text-align: right; font-size: .875rem; }
 }
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr);
+    --portrait-height: clamp(390px, 75vw, 590px);
+    grid-template-columns: minmax(0, var(--portrait-width));
     grid-template-areas: "identity" "photos" "profile";
     grid-template-rows: auto auto auto;
     row-gap: 22px;
@@ -271,7 +310,7 @@ dd { margin: 0; text-align: right; font-size: .875rem; }
   .hero-identity { padding: 4px 4px 0; }
   .hero-identity h1 { max-width: none; font-size: clamp(2.5rem, 9.5vw, 4.75rem); }
   .hero-profile { margin: 0 4px; }
-  .hero-photos { height: clamp(390px, 75vw, 590px); }
+  .hero-photos { --portrait-center-fraction: .34; }
 }
 @media (max-width: 700px) {
   .site-header { height: 80px; padding: 0 22px; }
@@ -282,11 +321,31 @@ dd { margin: 0; text-align: right; font-size: .875rem; }
   .site-header nav { display: none; position: absolute; top: 68px; right: 20px; min-width: 180px; background: #20221f; border: 1px solid var(--line); padding: 14px 22px; }
   .site-header nav.is-open { display: grid; gap: 6px; }
   .home-page { padding: 0 16px 28px; }
-  .hero-photos { height: auto; aspect-ratio: 1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: 6px; }
-  .portrait-caption { position: static; font-size: clamp(.75rem, 3.5vw, .875rem); }
-  .portrait-caption > span:first-child { position: absolute; z-index: 1; inset: auto 7px 12px; }
-  .portrait-plus { position: absolute; z-index: 1; top: 8px; right: 8px; width: 22px; height: 22px; font-size: 1rem; background: #151615a6; }
-  .hero-links { gap: 10px 12px; }
+  .hero { --portrait-height: clamp(320px, 108vw, 520px); }
+  .hero-photos {
+    --portrait-tap-edge: max(44px, calc((100% - var(--portrait-height) * .68) / 2 - var(--portrait-gap)));
+    --portrait-expanded: calc(100% - 2 * (var(--portrait-tap-edge) + var(--portrait-gap)));
+    --portrait-rest-center: min(var(--portrait-expanded), calc(var(--portrait-image-width) * .33));
+    --portrait-edge: calc((100% - var(--portrait-rest-center)) / 2 - var(--portrait-gap));
+    display: grid;
+    grid-template-columns: var(--portrait-edge) var(--portrait-rest-center) var(--portrait-edge);
+    transition: grid-template-columns var(--portrait-motion);
+  }
+  .hero-photos:has(.portrait:first-child[data-featured="true"]) {
+    grid-template-columns: var(--portrait-expanded) var(--portrait-tap-edge) var(--portrait-tap-edge);
+  }
+  .hero-photos:has(.portrait:last-child[data-featured="true"]) {
+    grid-template-columns: var(--portrait-tap-edge) var(--portrait-tap-edge) var(--portrait-expanded);
+  }
+  .portrait:first-child[data-featured="true"] {
+    --portrait-anchor: calc(50% - var(--portrait-tap-edge) - var(--portrait-gap));
+    --portrait-rotation: 0deg;
+  }
+  .portrait:last-child[data-featured="true"] {
+    --portrait-anchor: calc(50% + var(--portrait-tap-edge) + var(--portrait-gap));
+    --portrait-rotation: 0deg;
+  }
+  .hero-links .primary-button, .hero-links .secondary-button { padding-inline: 12px; }
   .page-shell { padding: 38px 24px 64px; }
   .about-layout { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
   .about-layout figure { max-width: 460px; }

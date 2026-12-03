@@ -16,15 +16,15 @@ export default function Home() {
             {castingDetails.map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>
-                <dd>{label === "Representation" ? <Link href="/contact" className="text-link">{value}</Link> : value}</dd>
+                <dd>{value}</dd>
               </div>
             ))}
           </dl>
           <p className="hero-intro">{portfolio.introduction}</p>
           <div className="hero-links">
             <Link href={portfolio.contactLink.href} className="primary-button">{portfolio.contactLink.label}</Link>
-            <Link href="/resume" className="text-link">View résumé</Link>
-            <a href="#on-screen" className="text-link">Watch reel</a>
+            <Link href="/resume" className="secondary-button">View résumé</Link>
+            <a href="#on-screen" className="secondary-button">Watch reel</a>
           </div>
           <div className="hero-social" aria-label="Social and casting profiles">
             {portfolio.socialLinks.map((link) => (

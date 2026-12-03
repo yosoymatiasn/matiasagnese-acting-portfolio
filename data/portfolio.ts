@@ -2,9 +2,11 @@
 export const portfolio = {
   name: "Matias Agnese",
   role: "Actor",
-  introduction: "A bilingual actor drawn to drama, thrillers, and roles where what goes unsaid matters.",
+  introduction:
+    "A bilingual actor drawn to drama, thrillers, and roles where what goes unsaid matters.",
   location: "New York · Los Angeles",
-  height: "6′2″",
+  height: "6′4″",
+  unionStatus: "SAG-AFTRA eligible",
   languages: "English · Spanish",
   email: "hello@matiasactor.com",
   navigation: [
@@ -14,12 +16,16 @@ export const portfolio = {
   contactLink: { label: "Contact", href: "/contact" },
   socialLinks: [
     { label: "Instagram", href: "https://www.instagram.com/hiimmatias/" },
-    { label: "Actors Access", href: "https://resumes.actorsaccess.com/matiasagnese" },
+    {
+      label: "Actors Access",
+      href: "https://resumes.actorsaccess.com/matiasagnese",
+    },
   ],
   heroImages: [
     {
       label: "Commercial",
       src: "/portraits/casual-commercial.webp",
+      heroSrc: "/portraits/casual-commercial-extended.webp",
       downloadSrc: "/portraits/casual-commercial.jpg",
       position: "47% 15%",
       alt: "Matias Agnese smiling in a white T-shirt",
@@ -56,13 +62,14 @@ export const portfolio = {
     contact: "Robert Blume",
     email: "stepforwardentertainment@gmail.com",
   },
-  resumeUrl: "https://drive.google.com/file/d/1vK43d6_7ACLb88pxwAOukd64C1jZoSPo",
+  resumeUrl:
+    "https://drive.google.com/file/d/1vK43d6_7ACLb88pxwAOukd64C1jZoSPo",
 } as const;
 
 export const castingDetails = [
   ["Based in", portfolio.location],
   ["Height", portfolio.height],
-  ["Representation", portfolio.representation.company],
+  ["Union status", portfolio.unionStatus],
   ["Languages", portfolio.languages],
 ] as const;
 
@@ -71,9 +78,7 @@ export const resume = {
     ["Soils of Evil", "Carlos (Lead)", "Sundance / Betty Bennet"],
     ["And Just Like That", "Bartender (Featured)", "HBO Max"],
   ],
-  otherCredits: [
-    ["The Glass Menagerie", "Jim O’Connor", "Patrick Page"],
-  ],
+  otherCredits: [["The Glass Menagerie", "Jim O’Connor", "Patrick Page"]],
   training: [
     ["The Ken Studio", "Ken Schatz"],
     ["Atlantic Theater Company", "Naomi Livingstone"],
