@@ -5,18 +5,18 @@ import { SiteFooter } from "../components/site-footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://matias-acting-portfolio.yosoymatiasn.chatgpt.site"),
-  title: "MATIAS AGNESE · Actor",
-  description: "MATIAS AGNESE is a bilingual actor based in New York and Los Angeles.",
+  title: { default: "MATIAS AGNESE · Actor", template: "%s · Matias Agnese" },
+  description: "MATIAS AGNESE is a bilingual actor based in New York.",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
   openGraph: {
     title: "MATIAS AGNESE · Actor",
-    description: "Actor — New York / Los Angeles",
+    description: "Actor — New York",
     images: [{ url: "/reel/headshots-poster.jpg", width: 960, height: 540, alt: "MATIAS AGNESE — Actor" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "MATIAS AGNESE · Actor",
-    description: "Actor — New York / Los Angeles",
+    description: "Actor — New York",
     images: ["/reel/headshots-poster.jpg"],
   },
 };

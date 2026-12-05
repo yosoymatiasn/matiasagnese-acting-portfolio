@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
-import { portfolio, resume } from "../../data/portfolio";
+import { PrintResumeButton } from "../../components/print-resume-button";
+import { castingDetails, portfolio, resume } from "../../data/portfolio";
+
+export const metadata: Metadata = {
+  title: "Résumé",
+  description: "Film, television, and stage credits, training, and skills for actor Matias Agnese.",
+};
 
 export default function ResumePage() {
   return (
@@ -12,21 +19,28 @@ export default function ResumePage() {
           </div>
           <div className="resume-actions">
             <a className="text-link" href={portfolio.heroImages[1].downloadSrc} download="Matias-Agnese-headshot.jpg">Download headshot</a>
-            <a className="text-link" href={portfolio.resumeUrl} target="_blank" rel="noreferrer">
-              View résumé PDF
-            </a>
+            <a className="text-link" href={portfolio.actorsAccess.href}>Actors Access</a>
+            <PrintResumeButton />
           </div>
         </div>
 
         <div className="resume-layout">
           <article className="resume-document" aria-label="Acting résumé">
+            <dl className="resume-facts" aria-label="Casting details">
+              {castingDetails.map(([label, value]) => (
+                <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+              ))}
+            </dl>
             <div className="representation">
               <p>{portfolio.representation.company} · {portfolio.representation.contact}</p>
-              <a className="text-link" href={`mailto:${portfolio.representation.email}`}>{portfolio.representation.email}</a>
+              <div className="representation-links">
+                <a className="text-link" href={`mailto:${portfolio.representation.email}`}>{portfolio.representation.email}</a>
+                <a className="text-link" href={portfolio.representation.phones[0].href}>{portfolio.representation.phones[0].number}</a>
+              </div>
             </div>
 
             <ResumeSection title="Film & TV" rows={resume.screenCredits} />
-            <ResumeSection title="Workshops / Readings / Other" rows={resume.otherCredits} />
+            <ResumeSection title="Theatre" rows={resume.stageCredits} />
 
             <section className="resume-section">
               <h2>Training</h2>

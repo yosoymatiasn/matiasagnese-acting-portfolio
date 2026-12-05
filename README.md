@@ -28,14 +28,17 @@ app/
   page.tsx              Home page
   about/page.tsx        About page
   resume/page.tsx       Résumé page
-  contact/page.tsx      Contact page and email form
+  reel/page.tsx         Screen reel and featured episode
+  photos/page.tsx       Full headshots and production stills
+  contact/page.tsx      Direct and management contact
   layout.tsx            Fonts and site metadata
   globals.css           Shared visual styles and responsive rules
 
 components/
   site-header.tsx       Navigation and mobile menu
   site-footer.tsx       Footer and profile links
-  headshots.tsx         Accessible headshot viewer and downloads
+  headshots.tsx         Aligned homepage headshot panels
+  photo-viewer.tsx      Shared full-photo viewer and downloads
 
 data/
   portfolio.ts          Bio, links, headshots, credits, and other editable content
@@ -51,11 +54,16 @@ public/                 Headshots, favicon, and social preview images
   `data/portfolio.ts`. Use a compressed WebP (around 1200px wide) for `src`
   and the original JPEG for `downloadSrc`. The `position` value controls
   its crop (horizontal, vertical).
-- The homepage plays a silent placeholder reel while `featuredScene.src` is empty.
+- Add production stills to `public/stills/`, then list them in
+  `productionStills` in `data/portfolio.ts`. Include `src` (for example,
+  `/stills/svu.webp`), `alt`, `width`, and `height`. Add `downloadSrc` if the
+  image can be downloaded.
+- The homepage and Reel page play a silent placeholder montage while `featuredScene.src` is empty.
   When the SVU footage is ready, put the MP4 in `public/` and set
   `featuredScene.src` (for example `/svu-scene.mp4`). Set `poster` to a still from
   the clip and `captions` to an English WebVTT file. The section automatically
-  switches to the scene title and uses the real clip and still.
+  uses the real clip and still once the source is set.
+- Use **Print or save as PDF** on the Résumé page to export the current credits.
 - Contact links open the visitor’s email app. Update the direct and agent
   addresses in `data/portfolio.ts`.
 - Change page structure in the relevant `page.tsx` file.

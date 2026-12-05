@@ -9,7 +9,7 @@ export function FeaturedReel() {
   const placeholder = !scene.src;
   const src = scene.src || "/reel/headshots-placeholder.mp4";
   const poster = placeholder ? "/reel/headshots-poster.jpg" : scene.poster;
-  const title = placeholder ? "Acting reel" : scene.title;
+  const title = scene.title;
   const video = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -29,11 +29,11 @@ export function FeaturedReel() {
     <section className="scene-section" id="on-screen" aria-labelledby="scene-title">
       <div className="scene-heading">
         <h2 id="scene-title">{title}</h2>
-        <p>{placeholder ? "Placeholder reel · Headshot montage" : scene.description}</p>
+        <p>“{scene.episode}” · {scene.season} · {scene.role}</p>
       </div>
       <div className="reel-stage">
         <video ref={video} src={src} controls={started} playsInline preload="none"
-          poster={poster || undefined} aria-label={title} tabIndex={started ? 0 : -1}
+          poster={poster || undefined} aria-label={placeholder ? "Headshot montage" : title} tabIndex={started ? 0 : -1}
           aria-hidden={!started} onError={() => setFailed(true)}>
           {scene.captions && <track kind="captions" src={scene.captions} srcLang="en" label="English" default />}
         </video>
@@ -42,7 +42,7 @@ export function FeaturedReel() {
             {poster && <Image unoptimized src={poster} alt="" fill sizes="(max-width: 700px) 100vw, 90vw" />}
             <span className="reel-play">
               <span className="reel-play-icon" aria-hidden="true" />
-              <span>{placeholder ? "Play placeholder reel" : "Play scene"}</span>
+              <span>{placeholder ? "Play headshot montage" : "Play scene"}</span>
             </span>
           </button>
         )}
@@ -51,6 +51,7 @@ export function FeaturedReel() {
           <a href={src}>Open video file</a>
         </div>}
       </div>
+      {placeholder && <p className="reel-note">SVU scene coming soon. The headshot montage is a placeholder.</p>}
     </section>
   );
 }

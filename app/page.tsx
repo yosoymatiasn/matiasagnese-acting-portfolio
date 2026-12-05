@@ -24,7 +24,7 @@ export default function Home() {
           <div className="hero-links">
             <Link href={portfolio.contactLink.href} className="primary-button">{portfolio.contactLink.label}</Link>
             <Link href="/resume" className="secondary-button">View résumé</Link>
-            <a href="#on-screen" className="secondary-button">Watch reel</a>
+            <Link href="/reel" className="secondary-button">Reel</Link>
           </div>
           <div className="hero-social" aria-label="Social and casting profiles">
             {portfolio.socialLinks.map((link) => (
