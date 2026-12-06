@@ -19,18 +19,17 @@ const svu = {
   season: "Season 28, Episode 7",
   role: "Gino",
   company: "NBC / Wolf Entertainment",
-  episodeUrl: "https://tv.apple.com/us/episode/untouchable/umc.cmc.b1yml7mikesy0mql7ivp1r5e?showId=umc.cmc.172avp74w4r2h59qogn39svn1",
+  episodeUrl:
+    "https://tv.apple.com/us/episode/untouchable/umc.cmc.b1yml7mikesy0mql7ivp1r5e?showId=umc.cmc.172avp74w4r2h59qogn39svn1",
 };
 export const portfolio = {
   name: "Matias Agnese",
   role: "Actor",
-  introduction:
-    "A bilingual actor drawn to drama, thrillers, and roles where what goes unsaid matters.",
+  introduction: "",
   location: "Brooklyn, New York",
   height: "6′4″",
   unionStatus: "SAG-AFTRA eligible",
   languages: "English · Spanish (Argentina)",
-  email: "hello@matiasactor.com",
   navigation: [
     { label: "About", href: "/about" },
     { label: "Reel", href: "/reel" },
@@ -45,7 +44,6 @@ export const portfolio = {
   ],
   heroImages: [
     {
-      label: "Commercial",
       src: "/portraits/casual-commercial.webp",
       heroSrc: "/portraits/casual-commercial-extended.webp",
       downloadSrc: "/portraits/casual-commercial.jpg",
@@ -53,22 +51,19 @@ export const portfolio = {
       alt: "Matias Agnese smiling in a white T-shirt",
     },
     {
-      label: "Rugged Action",
       src: "/portraits/rugged-action.webp",
       downloadSrc: "/portraits/rugged-action.jpg",
       position: "45% 18%",
       alt: "Matias Agnese in an olive jacket against a blue background",
     },
     {
-      label: "Startup Lead",
       src: "/portraits/startup-lead.webp",
       downloadSrc: "/portraits/startup-lead.jpg",
       position: "53% 15%",
       alt: "Matias Agnese in a dark crewneck against a blue background",
     },
   ],
-  // Add cleared stills here with their actual dimensions, alt text, and an optional downloadSrc.
-  productionStills: [] as PortfolioPhoto[],
+  productionStills: [] as { project: string; photos: PortfolioPhoto[] }[],
   // Leave src empty while waiting for the SVU scene. Add its poster and captions with the clip.
   featuredScene: {
     ...svu,
@@ -81,14 +76,14 @@ export const portfolio = {
     },
   },
   about: {
-    lead: "Matias Agnese is a bilingual actor based in Brooklyn, New York, working in English and Argentine Spanish.",
+    lead: "Matias Agnese is a bilingual actor based in Brooklyn, New York.",
     paragraphs: [
-      "Born in Fairfax, Virginia, Matias grew up mostly in Fort Lauderdale and spent part of his childhood in Argentina, where his family has roots. He found acting while earning a computer science degree at Florida International University and moved to New York after graduation to pursue film and television.",
-      "He plays Gino in “Untouchable,” an episode of NBC’s Law & Order: SVU, and Carlos in the independent film Soils of Evil. His other screen credits include Hellhound, And Just Like That…, and From NY, I Love You.",
-      "Onstage, he has played Jim O’Connor in The Glass Menagerie, George Gibbs in Our Town, and Chris Keller in All My Sons. He has studied scene work with Ken Schatz, Meisner technique with Steven Ditmyer, and Practical Aesthetics at Atlantic Theater Company.",
-      "He’s drawn to drama and thrillers, especially scenes where what a character leaves unsaid changes the whole exchange.",
+      "Born in Virginia and raised primarily in South Florida, Matias spent part of his childhood in Argentina, where his father's family has roots. He discovered acting while studying computer science at Florida International University and moved to New York after graduating to pursue film and television.",
+      "He recently appeared as Gino in the episode “Untouchable” of NBC’s Law & Order: SVU. He has trained with Ken Schatz, studied Meisner technique with Steven Ditmyer, and completed Practical Aesthetics training at Atlantic Theater Company.",
+      "Matias is drawn to the emotional honesty of films like Marriage Story and Past Lives and the immersive storytelling of 1917. His dream stage roles include Chris Keller in Arthur Miller’s All My Sons and, in a world where he could sing the part, the Phantom in The Phantom of the Opera.",
     ],
   },
+  email: "hello@matiasactor.com",
   representation: {
     company: "Step Forward Entertainment",
     contact: "Robert R. Blume",
@@ -96,7 +91,11 @@ export const portfolio = {
     website: "https://stepforwardentertainment.com/",
     phones: [
       { label: "New York", number: "(212) 354-5124", href: "tel:+12123545124" },
-      { label: "Los Angeles", number: "(310) 927-0318", href: "tel:+13109270318" },
+      {
+        label: "Los Angeles",
+        number: "(310) 927-0318",
+        href: "tel:+13109270318",
+      },
     ],
   },
   actorsAccess,
@@ -112,22 +111,11 @@ export const castingDetails = [
 export const resume = {
   screenCredits: [
     [svu.title, svu.role, svu.company],
-    ["Hellhound", "Soldier Zombie Murphy", "Showdown Productions"],
-    ["And Just Like That…", "Bartender", "HBO Max"],
     ["Soils of Evil", "Carlos", "Dir. Betty Bennett"],
-    ["From NY, I Love You", "Jennifer’s Husband", "C&I Films"],
-  ],
-  stageCredits: [
-    ["The Glass Menagerie", "Jim O’Connor", "Muse Center for the Arts"],
-    ["Our Town", "George Gibbs", "Caldwell Theater Company"],
-    ["Look Homeward, Angel", "Luke Gant", "Caldwell Theater Company"],
-    ["All My Sons", "Chris Keller", "FIU / Michael Yawney"],
   ],
   training: [
     ["The Ken Studio", "Ken Schatz"],
-    ["Atlantic Theater Company", "Naomi Livingstone"],
     ["Meisner International", "Steven Ditmyer · 8-week intensive"],
-    ["Speech and Dialect (IPA)", "Lester Thomas Shane"],
     ["TV & Film Scene Studies", "Sara Rogers"],
     ["Florida International University", "Acting in TV & Film"],
   ],

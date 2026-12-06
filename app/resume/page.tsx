@@ -5,7 +5,8 @@ import { castingDetails, portfolio, resume } from "../data/portfolio";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: "Film, television, and stage credits, training, and skills for actor Matias Agnese.",
+  description:
+    "Film, television, and stage credits, training, and skills for actor Matias Agnese.",
 };
 
 export default function ResumePage() {
@@ -18,8 +19,16 @@ export default function ResumePage() {
             <h1>Résumé</h1>
           </div>
           <div className="resume-actions">
-            <a className="text-link" href={portfolio.heroImages[1].downloadSrc} download="Matias-Agnese-headshot.jpg">Download headshot</a>
-            <a className="text-link" href={portfolio.actorsAccess.href}>Actors Access</a>
+            <a
+              className="text-link"
+              href={portfolio.heroImages[1].downloadSrc}
+              download="Matias-Agnese-headshot.jpg"
+            >
+              Download headshot
+            </a>
+            <a className="text-link" href={portfolio.actorsAccess.href}>
+              Actors Access
+            </a>
             <PrintResumeButton />
           </div>
         </div>
@@ -28,25 +37,43 @@ export default function ResumePage() {
           <article className="resume-document" aria-label="Acting résumé">
             <dl className="resume-facts" aria-label="Casting details">
               {castingDetails.map(([label, value]) => (
-                <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
               ))}
             </dl>
             <div className="representation">
-              <p>{portfolio.representation.company} · {portfolio.representation.contact}</p>
+              <p>
+                {portfolio.representation.company} ·{" "}
+                {portfolio.representation.contact}
+              </p>
               <div className="representation-links">
-                <a className="text-link" href={`mailto:${portfolio.representation.email}`}>{portfolio.representation.email}</a>
-                <a className="text-link" href={portfolio.representation.phones[0].href}>{portfolio.representation.phones[0].number}</a>
+                <a
+                  className="text-link"
+                  href={`mailto:${portfolio.representation.email}`}
+                >
+                  {portfolio.representation.email}
+                </a>
+                <a
+                  className="text-link"
+                  href={portfolio.representation.phones[0].href}
+                >
+                  {portfolio.representation.phones[0].number}
+                </a>
               </div>
             </div>
 
             <ResumeSection title="Film & TV" rows={resume.screenCredits} />
-            <ResumeSection title="Theatre" rows={resume.stageCredits} />
 
             <section className="resume-section">
               <h2>Training</h2>
               <div className="training-list">
                 {resume.training.map(([program, teacher]) => (
-                  <div key={program}><strong>{program}</strong><span>{teacher}</span></div>
+                  <div key={program}>
+                    <strong>{program}</strong>
+                    <span>{teacher}</span>
+                  </div>
                 ))}
               </div>
             </section>
@@ -58,7 +85,8 @@ export default function ResumePage() {
           </article>
 
           <figure className="resume-headshot">
-            <Image unoptimized
+            <Image
+              unoptimized
               src={portfolio.heroImages[1].src}
               alt={portfolio.heroImages[1].alt}
               width={1200}
@@ -72,14 +100,22 @@ export default function ResumePage() {
   );
 }
 
-function ResumeSection({ title, rows }: { title: string; rows: readonly (readonly string[])[] }) {
+function ResumeSection({
+  title,
+  rows,
+}: {
+  title: string;
+  rows: readonly (readonly string[])[];
+}) {
   return (
     <section className="resume-section">
       <h2>{title}</h2>
       <div className="credit-list">
         {rows.map(([project, role, company]) => (
           <div className="credit-row" key={project}>
-            <strong>{project}</strong><span>{role}</span><span>{company}</span>
+            <strong>{project}</strong>
+            <span>{role}</span>
+            <span>{company}</span>
           </div>
         ))}
       </div>

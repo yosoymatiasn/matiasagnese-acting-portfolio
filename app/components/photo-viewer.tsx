@@ -14,6 +14,7 @@ type PhotoViewerProps = {
 export function PhotoViewer({ photos, selected, onSelect, label }: PhotoViewerProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const selectedThumbnail = useRef<HTMLButtonElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const photo = selected === null ? undefined : photos[selected];
   const open = Boolean(photo);
@@ -30,6 +31,18 @@ export function PhotoViewer({ photos, selected, onSelect, label }: PhotoViewerPr
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = previous; };
   }, [open]);
+
+  useEffect(() => {
+    const thumbnail = selectedThumbnail.current;
+    const strip = thumbnail?.parentElement;
+    if (!thumbnail || !strip) return;
+
+    const thumbnailBounds = thumbnail.getBoundingClientRect();
+    const stripBounds = strip.getBoundingClientRect();
+    const hiddenLeft = Math.min(0, thumbnailBounds.left - stripBounds.left);
+    const hiddenRight = Math.max(0, thumbnailBounds.right - stripBounds.right);
+    strip.scrollLeft += hiddenLeft + hiddenRight;
+  }, [selected]);
 
   function step(direction: number) {
     if (selected === null || !multiple) return;
@@ -116,6 +129,7 @@ export function PhotoViewer({ photos, selected, onSelect, label }: PhotoViewerPr
                   onClick={() => onSelect(index)}
                   aria-label={`Photo ${index + 1} of ${photos.length}`}
                   aria-pressed={index === selected}
+                  ref={index === selected ? selectedThumbnail : undefined}
                 >
                   <Image unoptimized src={image.src} alt="" width={44} height={56}
                     style={{ objectPosition: image.position }} />

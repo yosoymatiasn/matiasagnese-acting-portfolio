@@ -21,6 +21,9 @@ npm run build
 npm run lint
 ```
 
+On Netlify, `netlify.toml` runs `npm run build:netlify` and publishes the native
+Next.js output in `.next/`. The regular `npm run build` uses Vinext for Sites.
+
 ## Where things live
 
 ```text
@@ -40,7 +43,8 @@ app/
     featured-reel.tsx   Shared video player
     photo-viewer.tsx    Shared full-photo viewer and downloads
   data/
-    portfolio.ts        Bio, links, headshots, credits, and other editable content
+    portfolio.ts        Bio, links, homepage portraits, credits, and stills
+    headshots.ts        Additional portraits for the Photos page
 
 public/                 Headshots, favicon, and social preview images
 ```
@@ -53,8 +57,12 @@ public/                 Headshots, favicon, and social preview images
   `app/data/portfolio.ts`. Use a compressed WebP (around 1200px wide) for `src`
   and the original JPEG for `downloadSrc`. The `position` value controls
   its crop (horizontal, vertical).
+- Add gallery-only headshots to `public/portraits/`, then list them in
+  `app/data/headshots.ts` with `src`, `alt`, and an
+  optional `downloadSrc`.
 - Add production stills to `public/stills/`, then list them in
-  `productionStills` in `app/data/portfolio.ts`. Include `src` (for example,
+  `productionStills` in `app/data/portfolio.ts`. Give each group a `project`
+  name and a `photos` list. Include `src` for each photo (for example,
   `/stills/svu.webp`), `alt`, `width`, and `height`. Add `downloadSrc` if the
   image can be downloaded.
 - The homepage and Reel page play a silent placeholder montage while `featuredScene.src` is empty.

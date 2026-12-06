@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { PhotoGallery } from "../components/photo-gallery";
+import { ProductionStills } from "../components/production-stills";
+import { headshotGallery } from "../data/headshots";
 import { portfolio } from "../data/portfolio";
 
 export const metadata: Metadata = {
@@ -18,21 +20,13 @@ export default function PhotosPage() {
           <h2 id="headshots-title">Headshots</h2>
           <p>Open any photo to view it full size or download the original.</p>
         </div>
-        <PhotoGallery photos={[portfolio.heroImages[1], portfolio.heroImages[0], portfolio.heroImages[2]]} headshots />
+        <PhotoGallery photos={headshotGallery} headshots />
       </section>
       <section className="media-section" aria-labelledby="stills-title">
         <div className="media-section-heading">
           <h2 id="stills-title">Production stills</h2>
-          {portfolio.productionStills.length === 0 && <p>Coming soon.</p>}
         </div>
-        {portfolio.productionStills.length > 0 ? (
-          <PhotoGallery photos={portfolio.productionStills} />
-        ) : (
-          <div className="stills-placeholders" aria-hidden="true">
-            <div className="still-placeholder" />
-            <div className="still-placeholder" />
-          </div>
-        )}
+        <ProductionStills projects={portfolio.productionStills} />
       </section>
     </div>
   );

@@ -15,10 +15,7 @@ export default function ReelPage() {
     <div className="page-shell reel-page">
       <div className="page-heading"><h1>Reel</h1></div>
       <FeaturedReel />
-      <div className="interior-actions">
-        <a className="secondary-button" href={scene.episodeUrl}>View the episode on Apple TV</a>
-        <Link className="text-link" href="/resume">See screen credits</Link>
-      </div>
+      
     </div>
   );
 }
