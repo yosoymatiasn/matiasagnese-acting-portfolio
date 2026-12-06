@@ -6,7 +6,6 @@ import { portfolio } from "../data/portfolio";
 import { PhotoViewer } from "./photo-viewer";
 
 export function Headshots() {
-  const [featured, setFeatured] = useState(1);
   const [selected, setSelected] = useState<number | null>(null);
   const [interactive, setInteractive] = useState(true);
 
@@ -80,24 +79,16 @@ export function Headshots() {
     return () => observer.disconnect();
   }, []);
 
-  function show(index: number) {
-    if (window.matchMedia("(max-width: 700px)").matches && index !== featured) {
-      setFeatured(index);
-      return;
-    }
-    setSelected(index);
-  }
-
   return (
     <>
       <div ref={photos} className="hero-photos" role="group" aria-label="Headshots">
         {portfolio.heroImages.map((image, index) => (
           <button type="button" className="portrait" key={image.src}
-            data-featured={index === featured} disabled={!interactive} onClick={() => show(index)}
+            disabled={!interactive} onClick={() => setSelected(index)}
             aria-label={`View headshot of ${image.alt}`}>
             <span className="portrait-crop">
-              <Image unoptimized src={"heroSrc" in image ? image.heroSrc : image.src} alt="" fill priority
-                sizes="(max-width: 700px) 75vw, 42vw" />
+              <Image unoptimized src={"heroSrc" in image ? image.heroSrc : image.src} alt="" fill priority={index === 1}
+                sizes="(max-width: 700px) calc(100vw - 32px), 42vw" />
             </span>
           </button>
         ))}

@@ -726,22 +726,39 @@ dd { margin: 0; text-align: right; font-size: .875rem; }
   .site-header nav { display: none; position: absolute; top: 68px; right: 0; min-width: 180px; background: #20221f; border: 1px solid var(--line); padding: 14px 22px; }
   .site-header nav.is-open { display: grid; gap: 6px; }
   .home-page { padding: 0 16px 28px; }
-  .hero { --portrait-height: clamp(320px, 108vw, 520px); }
-  .hero-photos {
-    --portrait-tap-edge: max(44px, calc((100% - var(--portrait-height) * .68) / 2 - var(--portrait-gap)));
-    --portrait-expanded: calc(100% - 2 * (var(--portrait-tap-edge) + var(--portrait-gap)));
-    --portrait-rest-center: min(var(--portrait-expanded), calc(var(--portrait-image-width) * .33));
-    --portrait-edge: calc((100% - var(--portrait-rest-center)) / 2 - var(--portrait-gap));
-    display: grid;
-    grid-template-columns: var(--portrait-edge) var(--portrait-rest-center) var(--portrait-edge);
-    transition: grid-template-columns var(--portrait-motion);
+  .hero {
+    --portrait-height: clamp(320px, 108vw, 520px);
+    grid-template-areas: "photos" "profile";
+    grid-template-rows: auto auto;
   }
-  .hero-photos:has(.portrait:first-child[data-featured="true"]) {
-    grid-template-columns: var(--portrait-expanded) var(--portrait-tap-edge) var(--portrait-tap-edge);
+  .hero-identity {
+    grid-area: photos;
+    align-self: end;
+    padding: clamp(16px, 4.8vw, 28px);
+    pointer-events: none;
+    z-index: 3;
   }
-  .hero-photos:has(.portrait:last-child[data-featured="true"]) {
-    grid-template-columns: var(--portrait-tap-edge) var(--portrait-tap-edge) var(--portrait-expanded);
+  .hero-identity h1 {
+    color: #fffaf3;
+    font-size: clamp(2rem, 10vw, 3.5rem);
+    line-height: 1.04;
   }
+  .hero-photos { display: grid; }
+  .portrait:is(:first-child, :last-child) { display: none; }
+  .portrait::after {
+    content: "";
+    position: absolute;
+    inset: 56% 0 0;
+    background: linear-gradient(transparent, #110f0de0);
+    pointer-events: none;
+  }
+  .hero-photos .portrait-crop {
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+    transform: none;
+  }
+  .portrait-crop img { object-position: center 18%; }
   .hero-links .primary-button, .hero-links .secondary-button { padding-inline: 12px; }
   .page-shell { padding: 26px 0 56px; }
   .about-layout {
