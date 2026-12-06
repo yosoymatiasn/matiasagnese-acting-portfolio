@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://matias-acting-portfolio.yosoymatiasn.chatgpt.site"),
   title: { default: "MATIAS AGNESE · Actor", template: "%s · Matias Agnese" },
   description: "MATIAS AGNESE is a bilingual actor based in New York.",
-  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
   openGraph: {
     title: "MATIAS AGNESE · Actor",
     description: "Actor — New York",
@@ -24,6 +23,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=ma" />
+      </head>
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
