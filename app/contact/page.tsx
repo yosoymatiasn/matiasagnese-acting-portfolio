@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { portfolio } from "../data/portfolio";
 
 export const metadata: Metadata = {
@@ -37,8 +38,17 @@ export default function ContactPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {manager.company}
-                <span aria-hidden="true">&nbsp;↗</span>
+                <Image
+                  src="/step-forward-mark.png"
+                  alt=""
+                  width={24}
+                  height={24}
+                  unoptimized
+                />
+                <span>
+                  {manager.company}
+                  <span aria-hidden="true">&nbsp;↗</span>
+                </span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </p>

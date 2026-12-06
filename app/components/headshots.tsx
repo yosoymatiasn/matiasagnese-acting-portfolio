@@ -8,6 +8,7 @@ import { PhotoViewer } from "./photo-viewer";
 export function Headshots() {
   const [featured, setFeatured] = useState(1);
   const [selected, setSelected] = useState<number | null>(null);
+  const [interactive, setInteractive] = useState(true);
 
   const photos = useRef<HTMLDivElement>(null);
 
@@ -67,6 +68,18 @@ export function Headshots() {
     };
   }, []);
 
+  useEffect(() => {
+    const gallery = photos.current;
+    if (!gallery || !("IntersectionObserver" in window)) return;
+
+    const visibleFraction = 0.4;
+    const observer = new IntersectionObserver(([entry]) => {
+      setInteractive(entry.intersectionRatio >= visibleFraction);
+    }, { threshold: visibleFraction });
+    observer.observe(gallery);
+    return () => observer.disconnect();
+  }, []);
+
   function show(index: number) {
     if (window.matchMedia("(max-width: 700px)").matches && index !== featured) {
       setFeatured(index);
@@ -80,7 +93,7 @@ export function Headshots() {
       <div ref={photos} className="hero-photos" role="group" aria-label="Headshots">
         {portfolio.heroImages.map((image, index) => (
           <button type="button" className="portrait" key={image.src}
-            data-featured={index === featured} onClick={() => show(index)}
+            data-featured={index === featured} disabled={!interactive} onClick={() => show(index)}
             aria-label={`View headshot of ${image.alt}`}>
             <span className="portrait-crop">
               <Image unoptimized src={"heroSrc" in image ? image.heroSrc : image.src} alt="" fill priority

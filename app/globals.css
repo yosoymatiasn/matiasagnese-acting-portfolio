@@ -86,12 +86,14 @@ main:focus { outline: none; }
   transition: flex-grow var(--portrait-motion), flex-basis var(--portrait-motion);
 }
 .portrait:focus-visible { outline-offset: -3px; z-index: 2; }
+.portrait:disabled { pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
   .home-page { overflow-x: clip; }
   .hero-identity { opacity: calc(1 - var(--hero-scroll, 0) * .92); }
   .hero-profile { opacity: calc(1 - var(--hero-details-scroll, 0) * .92); }
   .hero-profile:focus-within { opacity: 1; }
   .hero-photos {
+    --portrait-frost: clamp(0, var(--hero-scroll, 0) * 1.25 - .15, 1);
     --portrait-travel: clamp(8px, 1.6vw, 24px);
     --portrait-spread: calc(var(--hero-scroll, 0) * var(--portrait-travel));
     overflow: visible;
@@ -124,7 +126,10 @@ main:focus { outline: none; }
     translate(calc(-1 * var(--portrait-eye-x)), calc(-1 * var(--portrait-eye-y)))
     rotate(var(--portrait-rotation, 0deg));
   pointer-events: none;
-  filter: saturate(var(--portrait-saturation, .84)) brightness(var(--portrait-brightness, 1));
+  filter:
+    blur(calc(clamp(3px, .38vw, 5px) * var(--portrait-frost, 0)))
+    saturate(calc(var(--portrait-saturation, .84) - .16 * var(--portrait-frost, 0)))
+    brightness(calc(var(--portrait-brightness, 1) + .08 * var(--portrait-frost, 0)));
 }
 .portrait-crop img { object-fit: cover; }
 /* Register each source photo to the center shot's eye midpoint and angle. */
@@ -155,12 +160,12 @@ main:focus { outline: none; }
   --portrait-brightness: .94;
 }
 @media (width > 700px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .portrait:nth-child(2):hover { flex-grow: calc(var(--portrait-center-grow) + .8); }
+  .portrait:nth-child(2):enabled:hover { flex-grow: calc(var(--portrait-center-grow) + .8); }
   /* The shared eye line puts the two nose tips at different points in the frame. */
-  .portrait:first-child:hover { flex-grow: 1.76; }
-  .portrait:last-child:hover { flex-grow: 2.13; }
+  .portrait:first-child:enabled:hover { flex-grow: 1.76; }
+  .portrait:last-child:enabled:hover { flex-grow: 2.13; }
   /* Give the active side room to expand while keeping the images registered. */
-  .hero-photos:has(.portrait:is(:first-child, :last-child):hover) .portrait:nth-child(2) {
+  .hero-photos:has(.portrait:is(:first-child, :last-child):enabled:hover) .portrait:nth-child(2) {
     flex-grow: 1;
     flex-basis: 0px;
   }
@@ -465,6 +470,8 @@ dd { margin: 0; text-align: right; font-size: .875rem; }
 .contact-representative p { margin: 0; line-height: 1.6; }
 .contact-representative .contact-name { color: var(--ink); font-size: 1.125rem; margin-bottom: 2px; }
 .contact-block .text-link { color: var(--accent); overflow-wrap: anywhere; text-decoration-line: none; }
+.contact-company { display: inline-flex; align-items: center; gap: 8px; }
+.contact-company img { flex: none; object-fit: contain; }
 .contact-block .text-link:focus-visible { text-decoration-line: underline; }
 @media (hover: hover) {
   .contact-block .text-link:hover { text-decoration-line: underline; }
