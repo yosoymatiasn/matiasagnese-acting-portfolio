@@ -28,7 +28,7 @@ export const portfolio = {
   introduction: "",
   location: "Brooklyn, New York",
   height: "6′4″",
-  unionStatus: "SAG-AFTRA eligible",
+  unionStatus: "SAG",
   languages: "English · Spanish (Argentina)",
   navigation: [
     { label: "About", href: "/about" },
