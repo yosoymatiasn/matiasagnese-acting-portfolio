@@ -129,12 +129,16 @@ main:focus { outline: none; }
     translate(calc(-1 * var(--portrait-eye-x)), calc(-1 * var(--portrait-eye-y)))
     rotate(var(--portrait-rotation, 0deg));
   pointer-events: none;
+}
+.portrait-crop img {
+  object-fit: cover;
+  /* Composite the filtered image separately so WebKit paints it inside the clipped panel. */
+  transform: translateZ(0);
   filter:
     blur(calc(clamp(3px, .38vw, 5px) * var(--portrait-frost, 0)))
     saturate(calc(var(--portrait-saturation, .84) - .16 * var(--portrait-frost, 0)))
     brightness(calc(var(--portrait-brightness, 1) + .08 * var(--portrait-frost, 0)));
 }
-.portrait-crop img { object-fit: cover; }
 /* Register each source photo to the center shot's eye midpoint and angle. */
 .portrait:first-child {
   /* The hero image adds 96 pixels to the left of the original 1200-pixel photo. */
