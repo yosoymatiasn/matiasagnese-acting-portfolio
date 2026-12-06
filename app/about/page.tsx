@@ -18,12 +18,12 @@ export default function AboutPage() {
         <h1>{portfolio.name}</h1>
       </div>
       <div className="about-layout">
+        <p className="about-lead">{portfolio.about.lead}</p>
         <figure>
           <Image unoptimized src={photo.src} alt={photo.alt} width={1200} height={1600}
-            sizes="(min-width: 780px) 40vw, 100vw" />
+            sizes="(min-width: 1128px) 410px, (min-width: 701px) 38vw, calc(100vw - 48px)" />
         </figure>
         <div className="about-copy">
-          <p className="lead">{portfolio.about.lead}</p>
           {portfolio.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <dl aria-label="Casting details">
             {castingDetails.map(([label, value]) => (

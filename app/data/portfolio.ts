@@ -63,7 +63,31 @@ export const portfolio = {
       alt: "Matias Agnese in a dark crewneck against a blue background",
     },
   ],
-  productionStills: [] as { project: string; photos: PortfolioPhoto[] }[],
+  productionStills: [
+    {
+      project: svu.title,
+      photos: [
+        {
+          src: "/stills/svu-gino-2.webp",
+          alt: "Matias Agnese as Gino looking to the right beneath a chandelier",
+          width: 1920,
+          height: 1080,
+        },
+        {
+          src: "/stills/svu-gino-1.webp",
+          alt: "Matias Agnese as Gino speaking to another man in a dimly lit room",
+          width: 1920,
+          height: 1080,
+        },
+        {
+          src: "/stills/svu-gino-3.webp",
+          alt: "Wide shot of Matias Agnese as Gino standing with three men in a dimly lit room",
+          width: 1920,
+          height: 1080,
+        },
+      ],
+    },
+  ] satisfies { project: string; photos: PortfolioPhoto[] }[],
   // Leave src empty while waiting for the SVU scene. Add its poster and captions with the clip.
   featuredScene: {
     ...svu,

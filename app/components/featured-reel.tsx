@@ -13,7 +13,9 @@ const backspaceBeats = [
   { until: Infinity, characters: 7, intervalMs: 24 },
 ];
 
-export function FeaturedReel() {
+export function FeaturedReel({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
+  const SceneHeading = headingLevel === 1 ? "h1" : "h2";
+  const EndHeading = headingLevel === 1 ? "h2" : "h3";
   const scene = portfolio.featuredScene;
   const placeholder = !scene.src;
   const src = scene.src || "/reel/headshots-placeholder.mp4";
@@ -93,7 +95,7 @@ export function FeaturedReel() {
   return (
     <section className="scene-section" id="on-screen" aria-labelledby="scene-title">
       <div className="scene-heading">
-        <h2 id="scene-title">{title}</h2>
+        <SceneHeading id="scene-title">{title}</SceneHeading>
         <p>“{scene.episode}” · {scene.season} · {scene.role}</p>
       </div>
       <div className="reel-stage" data-finished={finished && !failed}>
@@ -113,7 +115,9 @@ export function FeaturedReel() {
         )}
         {finished && !failed && (
           <div className="reel-end-card" role="group" aria-labelledby="reel-end-title">
-            <h3 id="reel-end-title">{scene.endCard.invitation}</h3>
+            <EndHeading id="reel-end-title" className="reel-end-title">
+              {scene.endCard.invitation}
+            </EndHeading>
             <div className="reel-end-note" data-erased={visibleNoteLength === 0}>
               <div>
                 <p id="reel-end-note">

@@ -27,8 +27,8 @@ export function PhotoGallery({ photos, headshots = false }: {
                 height={photo.height ?? 1600}
                 style={{ objectPosition: photo.position }}
                 sizes={headshots
-                  ? "(max-width: 560px) 33vw, (max-width: 850px) 25vw, 16vw"
-                  : "(max-width: 560px) 50vw, (max-width: 850px) 33vw, 25vw"} />
+                  ? "(min-width: 784px) 235px, 33vw"
+                  : "(max-width: 560px) 50vw, (min-width: 784px) 235px, 33vw"} />
             </button>
           </li>
         ))}

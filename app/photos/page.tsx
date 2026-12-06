@@ -5,21 +5,15 @@ import { headshotGallery } from "../data/headshots";
 import { portfolio } from "../data/portfolio";
 
 export const metadata: Metadata = {
-  title: "Photos",
+  title: "Headshots & Stills",
   description: "Headshots and production stills for actor Matias Agnese.",
 };
 
 export default function PhotosPage() {
   return (
     <div className="page-shell photos-page">
-      <div className="page-heading">
-        <h1>Photos</h1>
-      </div>
-      <section className="media-section" aria-labelledby="headshots-title">
-        <div className="media-section-heading">
-          <h2 id="headshots-title">Headshots</h2>
-          <p>Open any photo to view it full size or download the original.</p>
-        </div>
+      <section className="media-section" aria-labelledby="photos-title">
+        <h1 id="photos-title" className="media-page-title">Headshots &amp; stills</h1>
         <PhotoGallery photos={headshotGallery} headshots />
       </section>
       <section className="media-section" aria-labelledby="stills-title">

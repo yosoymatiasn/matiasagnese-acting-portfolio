@@ -19,6 +19,7 @@ export default function ResumePage() {
             <h1>Résumé</h1>
           </div>
           <div className="resume-actions">
+            <PrintResumeButton />
             <a
               className="text-link"
               href={portfolio.heroImages[1].downloadSrc}
@@ -29,7 +30,6 @@ export default function ResumePage() {
             <a className="text-link" href={portfolio.actorsAccess.href}>
               Actors Access
             </a>
-            <PrintResumeButton />
           </div>
         </div>
 
@@ -43,6 +43,26 @@ export default function ResumePage() {
                 </div>
               ))}
             </dl>
+
+            <ResumeSection title="Film & TV" rows={resume.screenCredits} />
+
+            <section className="resume-section">
+              <h2>Training</h2>
+              <div className="training-list">
+                {resume.training.map(([program, teacher]) => (
+                  <div key={program}>
+                    <strong>{program}</strong>
+                    <span>{teacher}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="resume-section">
+              <h2>Special skills</h2>
+              <p className="skills">{resume.skills.join(" · ")}</p>
+            </section>
+
             <div className="representation">
               <p>
                 {portfolio.representation.company} ·{" "}
@@ -63,25 +83,6 @@ export default function ResumePage() {
                 </a>
               </div>
             </div>
-
-            <ResumeSection title="Film & TV" rows={resume.screenCredits} />
-
-            <section className="resume-section">
-              <h2>Training</h2>
-              <div className="training-list">
-                {resume.training.map(([program, teacher]) => (
-                  <div key={program}>
-                    <strong>{program}</strong>
-                    <span>{teacher}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="resume-section">
-              <h2>Special skills</h2>
-              <p className="skills">{resume.skills.join(" · ")}</p>
-            </section>
           </article>
 
           <figure className="resume-headshot">
@@ -91,7 +92,7 @@ export default function ResumePage() {
               alt={portfolio.heroImages[1].alt}
               width={1200}
               height={1600}
-              sizes="(min-width: 780px) 36vw, 100vw"
+              sizes="(min-width: 980px) 235px, (min-width: 701px) 24vw, 224px"
             />
           </figure>
         </div>
