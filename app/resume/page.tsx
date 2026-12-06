@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PrintResumeButton } from "../../components/print-resume-button";
-import { castingDetails, portfolio, resume } from "../../data/portfolio";
+import { PrintResumeButton } from "../components/print-resume-button";
+import { castingDetails, portfolio, resume } from "../data/portfolio";
 
 export const metadata: Metadata = {
   title: "Résumé",

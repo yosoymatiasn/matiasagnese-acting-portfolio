@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { portfolio } from "../../data/portfolio";
+import { portfolio } from "../data/portfolio";
 
 export const metadata: Metadata = {
   title: "Contact",

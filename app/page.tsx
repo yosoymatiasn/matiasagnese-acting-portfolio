@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Headshots } from "../components/headshots";
-import { FeaturedReel } from "../components/featured-reel";
-import { castingDetails, portfolio } from "../data/portfolio";
+import { Headshots } from "./components/headshots";
+import { FeaturedReel } from "./components/featured-reel";
+import { castingDetails, portfolio } from "./data/portfolio";
 
 export default function Home() {
   return (

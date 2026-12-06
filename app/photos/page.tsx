@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { PhotoGallery } from "../../components/photo-gallery";
-import { portfolio } from "../../data/portfolio";
+import { PhotoGallery } from "../components/photo-gallery";
+import { portfolio } from "../data/portfolio";
 
 export const metadata: Metadata = {
   title: "Photos",

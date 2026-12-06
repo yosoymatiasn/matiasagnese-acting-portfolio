@@ -33,15 +33,14 @@ app/
   contact/page.tsx      Direct and management contact
   layout.tsx            Fonts and site metadata
   globals.css           Shared visual styles and responsive rules
-
-components/
-  site-header.tsx       Navigation and mobile menu
-  site-footer.tsx       Footer and profile links
-  headshots.tsx         Aligned homepage headshot panels
-  photo-viewer.tsx      Shared full-photo viewer and downloads
-
-data/
-  portfolio.ts          Bio, links, headshots, credits, and other editable content
+  components/
+    site-header.tsx     Navigation and mobile menu
+    site-footer.tsx     Footer and profile links
+    headshots.tsx       Aligned homepage headshot panels
+    featured-reel.tsx   Shared video player
+    photo-viewer.tsx    Shared full-photo viewer and downloads
+  data/
+    portfolio.ts        Bio, links, headshots, credits, and other editable content
 
 public/                 Headshots, favicon, and social preview images
 ```
@@ -49,13 +48,13 @@ public/                 Headshots, favicon, and social preview images
 ## Common edits
 
 - Change biography, credits, contact details, navigation, or social links in
-  `data/portfolio.ts`.
+  `app/data/portfolio.ts`.
 - Replace a headshot in `public/`, then update `heroImages` in
-  `data/portfolio.ts`. Use a compressed WebP (around 1200px wide) for `src`
+  `app/data/portfolio.ts`. Use a compressed WebP (around 1200px wide) for `src`
   and the original JPEG for `downloadSrc`. The `position` value controls
   its crop (horizontal, vertical).
 - Add production stills to `public/stills/`, then list them in
-  `productionStills` in `data/portfolio.ts`. Include `src` (for example,
+  `productionStills` in `app/data/portfolio.ts`. Include `src` (for example,
   `/stills/svu.webp`), `alt`, `width`, and `height`. Add `downloadSrc` if the
   image can be downloaded.
 - The homepage and Reel page play a silent placeholder montage while `featuredScene.src` is empty.
@@ -65,7 +64,7 @@ public/                 Headshots, favicon, and social preview images
   uses the real clip and still once the source is set.
 - Use **Print or save as PDF** on the Résumé page to export the current credits.
 - Contact links open the visitor’s email app. Update the direct and agent
-  addresses in `data/portfolio.ts`.
+  addresses in `app/data/portfolio.ts`.
 - Change page structure in the relevant `page.tsx` file.
 - Change colors, spacing, typography, or responsive behavior in
   `app/globals.css`.

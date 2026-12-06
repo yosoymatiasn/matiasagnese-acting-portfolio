@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { castingDetails, portfolio } from "../../data/portfolio";
+import { castingDetails, portfolio } from "../data/portfolio";
 
 export const metadata: Metadata = {
   title: "About",

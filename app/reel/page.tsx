@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FeaturedReel } from "../../components/featured-reel";
-import { portfolio } from "../../data/portfolio";
+import { FeaturedReel } from "../components/featured-reel";
+import { portfolio } from "../data/portfolio";
 
 export const metadata: Metadata = {
   title: "Reel",
