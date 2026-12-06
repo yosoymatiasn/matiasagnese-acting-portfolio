@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import Link from "next/link";
+import { useLayoutEffect, useRef, useState } from "react";
 import { portfolio } from "../data/portfolio";
 
 export function FeaturedReel() {
@@ -11,18 +12,36 @@ export function FeaturedReel() {
   const poster = placeholder ? "/reel/headshots-poster.jpg" : scene.poster;
   const title = scene.title;
   const video = useRef<HTMLVideoElement>(null);
+  const replay = useRef<HTMLButtonElement>(null);
   const [started, setStarted] = useState(false);
+  const [finished, setFinished] = useState(false);
   const [failed, setFailed] = useState(false);
+
+  useLayoutEffect(() => {
+    if (finished && document.activeElement === video.current) {
+      replay.current?.focus({ preventScroll: true });
+    }
+  }, [finished]);
 
   function play() {
     const player = video.current;
     if (!player) return;
+    if (player.ended) player.currentTime = 0;
     setStarted(true);
+    setFinished(false);
     player.controls = true;
     player.focus();
     void player.play().catch(() => {
       // Native controls remain available if the browser interrupts playback.
     });
+  }
+
+  function finish() {
+    if (placeholder) return;
+    setFinished(true);
+    if (video.current && document.fullscreenElement === video.current) {
+      void document.exitFullscreen().catch(() => {});
+    }
   }
 
   return (
@@ -31,10 +50,10 @@ export function FeaturedReel() {
         <h2 id="scene-title">{title}</h2>
         <p>“{scene.episode}” · {scene.season} · {scene.role}</p>
       </div>
-      <div className="reel-stage">
-        <video ref={video} src={src} controls={started} playsInline preload="none"
-          poster={poster || undefined} aria-label={placeholder ? "Headshot montage" : title} tabIndex={started ? 0 : -1}
-          aria-hidden={!started} onError={() => setFailed(true)}>
+      <div className="reel-stage" data-finished={finished && !failed}>
+        <video ref={video} src={src} controls={started && !finished} playsInline preload="none"
+          poster={poster || undefined} aria-label={placeholder ? "Headshot montage" : title} tabIndex={started && !finished ? 0 : -1}
+          aria-hidden={!started} onEnded={finish} onPlay={() => setFinished(false)} onError={() => setFailed(true)}>
           {scene.captions && <track kind="captions" src={scene.captions} srcLang="en" label="English" default />}
         </video>
         {!started && !failed && (
@@ -45,6 +64,17 @@ export function FeaturedReel() {
               <span>{placeholder ? "Play headshot montage" : "Play scene"}</span>
             </span>
           </button>
+        )}
+        {finished && !failed && (
+          <div className="reel-end-card" role="group" aria-labelledby="reel-end-title">
+            <h3 id="reel-end-title">{scene.endCard.invitation}</h3>
+            <p id="reel-end-note">{scene.endCard.note}</p>
+            <div className="reel-end-actions">
+              <Link href={portfolio.contactLink.href} className="primary-button">{portfolio.contactLink.label}</Link>
+              <button ref={replay} type="button" className="text-link" onClick={play}
+                aria-describedby="reel-end-title reel-end-note">Replay</button>
+            </div>
+          </div>
         )}
         {failed && <div className="reel-error" role="status">
           <p>The video couldn’t load here.</p>

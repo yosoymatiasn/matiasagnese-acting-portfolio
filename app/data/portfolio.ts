@@ -75,6 +75,10 @@ export const portfolio = {
     src: "/reel/matias-svu.mp4",
     poster: "/reel/matias-svu-cover.jpg",
     captions: "",
+    endCard: {
+      invitation: "Let’s make the next one longer.",
+      note: "Hope you enjoyed the New York accent. :)",
+    },
   },
   about: {
     lead: "Matias Agnese is a bilingual actor based in Brooklyn, New York, working in English and Argentine Spanish.",

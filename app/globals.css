@@ -525,6 +525,33 @@ dd { margin: 0; text-align: right; font-size: .875rem; }
 .reel-play-icon { display: grid; place-items: center; width: clamp(44px, 6vw, 64px); aspect-ratio: 1; border: 1px solid #fff8eea0; border-radius: 50%; background: #131410c9; transition: background-color .2s ease, color .2s ease; }
 .reel-play-icon::before { content: ""; width: 0; height: 0; border-block: 7px solid transparent; border-left: 11px solid currentColor; margin-left: 3px; }
 .reel-cover:focus-visible .reel-play-icon { background: #fff8ee; color: #151615; }
+.reel-stage[data-finished="true"] { display: grid; }
+.reel-stage[data-finished="true"] video, .reel-end-card { grid-area: 1 / 1; min-height: 0; }
+.reel-end-card {
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(5px, 1.4vw, 15px);
+  padding: clamp(12px, 4vw, 52px);
+  background: radial-gradient(ellipse at 50% 15%, #2a231d, #111210 76%);
+  text-align: center;
+}
+.reel-end-card h3 {
+  margin: 0;
+  font-size: clamp(1.125rem, 3.6vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.reel-end-card p { margin: 0; color: var(--muted); font-size: clamp(.875rem, 1.7vw, 1.125rem); }
+.reel-end-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+.reel-end-actions button { min-height: 44px; padding: 4px; border: 0; background: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .reel-end-card { animation: reel-end-in .32s ease-out; }
+  @keyframes reel-end-in { from { opacity: 0; } to { opacity: 1; } }
+}
 .reel-error { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; background: #101110; }
 .reel-error a { text-decoration: underline; }
 @media (hover: hover) {
