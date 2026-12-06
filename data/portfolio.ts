@@ -72,8 +72,8 @@ export const portfolio = {
   // Leave src empty while waiting for the SVU scene. Add its poster and captions with the clip.
   featuredScene: {
     ...svu,
-    src: "",
-    poster: "",
+    src: "/reel/matias-svu.mp4",
+    poster: "/reel/matias-svu-poster.jpg",
     captions: "",
   },
   about: {
