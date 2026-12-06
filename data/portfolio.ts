@@ -73,7 +73,7 @@ export const portfolio = {
   featuredScene: {
     ...svu,
     src: "/reel/matias-svu.mp4",
-    poster: "/reel/matias-svu-poster.jpg",
+    poster: "/reel/matias-svu-cover.jpg",
     captions: "",
   },
   about: {
