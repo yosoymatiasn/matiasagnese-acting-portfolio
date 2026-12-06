@@ -534,7 +534,7 @@ dd { margin: 0; text-align: right; font-size: .875rem; }
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: clamp(5px, 1.4vw, 15px);
+  --reel-end-gap: clamp(5px, 1.4vw, 15px);
   padding: clamp(12px, 4vw, 52px);
   background: radial-gradient(ellipse at 50% 15%, #2a231d, #111210 76%);
   text-align: center;
@@ -547,19 +547,44 @@ dd { margin: 0; text-align: right; font-size: .875rem; }
   line-height: 1.12;
   text-wrap: balance;
 }
+.reel-end-note {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: reel-end-note-away .65s ease-out 12s forwards;
+}
+.reel-end-note > div { min-height: 0; overflow: hidden; }
 .reel-end-card p {
   max-width: 48ch;
   margin: 0;
+  padding-bottom: var(--reel-end-gap);
   color: var(--muted);
   font-size: clamp(.875rem, 1.7vw, 1.125rem);
   line-height: 1.45;
   text-wrap: pretty;
 }
-.reel-end-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+.reel-end-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: var(--reel-end-gap);
+}
 .reel-end-actions button { min-height: 44px; padding: 4px; border: 0; background: transparent; }
 @media (prefers-reduced-motion: no-preference) {
   .reel-end-card { animation: reel-end-in .32s ease-out; }
   @keyframes reel-end-in { from { opacity: 0; } to { opacity: 1; } }
+}
+@keyframes reel-end-note-away {
+  from { opacity: 1; grid-template-rows: 1fr; }
+  45% { opacity: 0; grid-template-rows: 1fr; }
+  to { opacity: 0; grid-template-rows: 0fr; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .reel-end-note:hover { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-end-note { animation-duration: 0s; }
 }
 .reel-error { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; background: #101110; }
 .reel-error a { text-decoration: underline; }

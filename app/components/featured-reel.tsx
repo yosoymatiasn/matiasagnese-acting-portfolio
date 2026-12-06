@@ -67,7 +67,9 @@ export function FeaturedReel() {
         )}
         {finished && !failed && (
           <div className="reel-end-card" role="group" aria-labelledby="reel-end-title">
-            <p id="reel-end-note">{scene.endCard.note}</p>
+            <div className="reel-end-note">
+              <div><p id="reel-end-note">{scene.endCard.note}</p></div>
+            </div>
             <h3 id="reel-end-title">{scene.endCard.invitation}</h3>
             <div className="reel-end-actions">
               <Link href={portfolio.contactLink.href} className="primary-button">{portfolio.contactLink.label}</Link>
