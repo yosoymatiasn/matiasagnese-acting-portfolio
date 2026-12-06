@@ -77,7 +77,7 @@ export const portfolio = {
     captions: "",
     endCard: {
       invitation: "Let’s make the next one longer.",
-      note: "Hope you enjoyed the New York accent. :)",
+      note: "We filmed a bit where Bruno and Griffin wrestle me to the floor and Benson points a gun at my head. It got cut, so I’m asking my New York accent to carry the whole reel. :)",
     },
   },
   about: {
