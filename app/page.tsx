@@ -12,6 +12,11 @@ export default function Home() {
         </div>
         <Headshots />
         <div className="hero-profile">
+          <nav className="hero-links" aria-label="Casting materials">
+            <a href="#on-screen" className="primary-button">Watch reel</a>
+            <Link href="/photos" className="secondary-button">Headshots</Link>
+            <Link href="/resume" className="secondary-button">Résumé</Link>
+          </nav>
           <dl className="hero-facts" aria-label="Casting details">
             {castingDetails.map(([label, value]) => (
               <div key={label}>
@@ -20,30 +25,6 @@ export default function Home() {
               </div>
             ))}
           </dl>
-          {/* <p className="hero-intro">{portfolio.introduction}</p> */}
-          <div className="hero-links">
-            <Link href={portfolio.contactLink.href} className="primary-button">
-              {portfolio.contactLink.label}
-            </Link>
-            <Link href="/resume" className="secondary-button">
-              View résumé
-            </Link>
-            <Link href="/reel" className="secondary-button">
-              Reel
-            </Link>
-          </div>
-          <div className="hero-social" aria-label="Social and casting profiles">
-            {portfolio.socialLinks.map((link) => (
-              <a
-                href={link.href}
-                key={link.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
         </div>
       </section>
       <FeaturedReel />

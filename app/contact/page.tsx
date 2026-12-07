@@ -52,18 +52,16 @@ export default function ContactPage() {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </p>
-            <dl className="contact-phones">
+            <ul className="contact-phones" aria-label="Management phone numbers">
               {manager.phones.map((phone) => (
-                <div key={phone.href}>
-                  <dt>{phone.label}</dt>
-                  <dd>
-                    <a className="text-link" href={phone.href}>
-                      {phone.number}
-                    </a>
-                  </dd>
-                </div>
+                <li key={phone.href}>
+                  <a href={phone.href}>
+                    <span>{phone.label}</span>
+                    <span>{phone.number}<span aria-hidden="true"> ↗</span></span>
+                  </a>
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
         </section>
       </div>

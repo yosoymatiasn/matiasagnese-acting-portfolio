@@ -31,10 +31,10 @@ export const portfolio = {
   unionStatus: "SAG",
   languages: "English · Spanish (Argentina)",
   navigation: [
-    { label: "About", href: "/about" },
     { label: "Reel", href: "/reel" },
-    { label: "Photos", href: "/photos" },
+    { label: "Headshots", href: "/photos" },
     { label: "Résumé", href: "/resume" },
+    { label: "About", href: "/about" },
   ],
   contactLink: { label: "Contact", href: "/contact" },
   socialLinks: [

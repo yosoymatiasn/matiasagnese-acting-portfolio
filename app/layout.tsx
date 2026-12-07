@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SiteHeader } from "./components/site-header";
+import { MobileMaterials } from "./components/mobile-materials";
 import { SiteFooter } from "./components/site-footer";
 
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <SiteFooter />
+        <MobileMaterials />
       </body>
     </html>
   );

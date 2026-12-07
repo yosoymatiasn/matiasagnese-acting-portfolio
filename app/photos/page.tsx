@@ -14,9 +14,13 @@ export default function PhotosPage() {
     <div className="page-shell photos-page">
       <section className="media-section" aria-labelledby="photos-title">
         <h1 id="photos-title" className="media-page-title">Headshots &amp; stills</h1>
+        <div className="gallery-guide">
+          <p>Open a headshot to view or download the full image.</p>
+          <a className="text-link" href="#production-stills">Jump to production stills <span aria-hidden="true">↓</span></a>
+        </div>
         <PhotoGallery photos={headshotGallery} headshots />
       </section>
-      <section className="media-section" aria-labelledby="stills-title">
+      <section className="media-section" id="production-stills" tabIndex={-1} aria-labelledby="stills-title">
         <div className="media-section-heading">
           <h2 id="stills-title">Production stills</h2>
         </div>

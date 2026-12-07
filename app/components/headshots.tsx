@@ -7,76 +7,63 @@ import { PhotoViewer } from "./photo-viewer";
 
 export function Headshots() {
   const [selected, setSelected] = useState<number | null>(null);
-  const [interactive, setInteractive] = useState(true);
-
   const photos = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const hero = photos.current?.closest<HTMLElement>(".hero");
-    const facts = hero?.querySelector(".hero-facts");
-    if (!hero || !facts) return;
+    if (!hero) return;
 
-    const stacked = window.matchMedia("(max-width: 900px)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const limit = (value: number) => Math.max(0, Math.min(1, value));
-    const ease = (value: number) => value * value * (3 - 2 * value);
-    let progress = 0;
-    let detailsProgress = 0;
+    const { style } = hero;
+    const desktop = window.matchMedia("(width >= 960px)");
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let frame = 0;
+    let progress = 0;
     let previousTime = 0;
 
     function queueUpdate() {
-      if (!frame) frame = window.requestAnimationFrame(update);
+      if (motion.matches && !frame) frame = window.requestAnimationFrame(update);
     }
 
-    const update = (time: number) => {
+    function update(time: number) {
       frame = 0;
-      if (reducedMotion.matches) {
+      const distance = desktop.matches ? 480 : 360;
+      const scroll = Math.max(0, Math.min(1, (window.scrollY - 24) / distance));
+      const target = scroll * scroll * (3 - 2 * scroll);
+      if (progress === target) {
         previousTime = 0;
         return;
       }
 
-      const target = ease(limit((window.scrollY - 24) / (stacked.matches ? 360 : 480)));
-      const detailsTarget = stacked.matches
-        ? ease(limit((175 - facts.getBoundingClientRect().top) / 165))
-        : target;
+      // Let the portrait settle a beat after the scroll without rendering React on each frame.
       const elapsed = previousTime ? Math.min(time - previousTime, 34) : 16;
-      const blend = 1 - Math.exp(-elapsed / 115);
-      progress += (target - progress) * blend;
-      detailsProgress += (detailsTarget - detailsProgress) * blend;
-
-      const settling = Math.abs(target - progress) > .001 ||
-        Math.abs(detailsTarget - detailsProgress) > .001;
-      hero.style.setProperty("--hero-scroll", String(settling ? progress : target));
-      hero.style.setProperty("--hero-details-scroll", String(settling ? detailsProgress : detailsTarget));
+      progress += (target - progress) * (1 - Math.exp(-elapsed / 115));
+      const settling = Math.abs(target - progress) > .001;
+      if (!settling) progress = target;
+      style.setProperty("--hero-scroll", String(progress));
       previousTime = settling ? time : 0;
       if (settling) queueUpdate();
-    };
+    }
+
+    function resetMotion() {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+      progress = 0;
+      previousTime = 0;
+      style.removeProperty("--hero-scroll");
+      queueUpdate();
+    }
 
     queueUpdate();
     window.addEventListener("scroll", queueUpdate, { passive: true });
-    window.addEventListener("resize", queueUpdate);
-    reducedMotion.addEventListener("change", queueUpdate);
+    desktop.addEventListener("change", queueUpdate);
+    motion.addEventListener("change", resetMotion);
     return () => {
       window.removeEventListener("scroll", queueUpdate);
-      window.removeEventListener("resize", queueUpdate);
-      reducedMotion.removeEventListener("change", queueUpdate);
+      desktop.removeEventListener("change", queueUpdate);
+      motion.removeEventListener("change", resetMotion);
       window.cancelAnimationFrame(frame);
-      hero.style.removeProperty("--hero-scroll");
-      hero.style.removeProperty("--hero-details-scroll");
+      style.removeProperty("--hero-scroll");
     };
-  }, []);
-
-  useEffect(() => {
-    const gallery = photos.current;
-    if (!gallery || !("IntersectionObserver" in window)) return;
-
-    const visibleFraction = 0.4;
-    const observer = new IntersectionObserver(([entry]) => {
-      setInteractive(entry.intersectionRatio >= visibleFraction);
-    }, { threshold: visibleFraction });
-    observer.observe(gallery);
-    return () => observer.disconnect();
   }, []);
 
   return (
@@ -84,11 +71,10 @@ export function Headshots() {
       <div ref={photos} className="hero-photos" role="group" aria-label="Headshots">
         {portfolio.heroImages.map((image, index) => (
           <button type="button" className="portrait" key={image.src}
-            disabled={!interactive} onClick={() => setSelected(index)}
-            aria-label={`View headshot of ${image.alt}`}>
+            onClick={() => setSelected(index)}
+            aria-label={`View headshot: ${image.alt}`}>
             <span className="portrait-crop">
-              <Image unoptimized src={"heroSrc" in image ? image.heroSrc : image.src} alt="" fill priority={index === 1}
-                sizes="(max-width: 700px) calc(100vw - 32px), 42vw" />
+              <Image unoptimized src={"heroSrc" in image ? image.heroSrc : image.src} alt="" fill sizes="(min-width: 960px) 52vw, (min-width: 640px) 46vw, min(92vw, 31rem)" priority={index === 1} />
             </span>
           </button>
         ))}

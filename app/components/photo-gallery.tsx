@@ -22,13 +22,10 @@ export function PhotoGallery({ photos, headshots = false }: {
         {visiblePhotos.map((photo, index) => (
           <li key={photo.src}>
             <button type="button" className="photo-tile" onClick={() => setSelected(start + index)}
-              aria-label={`View full photo of ${photo.alt}`}>
+              aria-label={`View full photo: ${photo.alt}`}>
               <Image unoptimized src={photo.src} alt="" width={photo.width ?? 1200}
                 height={photo.height ?? 1600}
-                style={{ objectPosition: photo.position }}
-                sizes={headshots
-                  ? "(min-width: 784px) 235px, 33vw"
-                  : "(max-width: 560px) 50vw, (min-width: 784px) 235px, 33vw"} />
+                style={{ objectPosition: photo.position }} />
             </button>
           </li>
         ))}

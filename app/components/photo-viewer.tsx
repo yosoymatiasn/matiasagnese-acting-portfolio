@@ -72,24 +72,28 @@ export function PhotoViewer({ photos, selected, onSelect, label }: PhotoViewerPr
       {photo && selected !== null && (
         <div className={multiple ? "viewer" : "viewer viewer-single"}
           style={{ "--viewer-photo-ratio": width / height } as CSSProperties}>
-          <div className="viewer-toolbar">
-            {photo.downloadSrc && <a
-              className="viewer-icon-button"
-              href={photo.downloadSrc}
-              download
-              aria-label="Download original photo"
-            >
-              <span className="viewer-download-mark" aria-hidden="true" />
-            </a>}
-            <button
-              className="viewer-icon-button"
-              type="button"
-              aria-label="Close viewer"
-              onClick={() => dialog.current?.close()}
-              ref={closeButton}
-            >
-              <span className="viewer-close-mark" aria-hidden="true" />
-            </button>
+          <div className="viewer-header">
+            <span className="viewer-count" aria-hidden="true">{selected + 1} / {photos.length}</span>
+            <div className="viewer-toolbar">
+              {photo.downloadSrc && <a
+                className="viewer-download"
+                href={photo.downloadSrc}
+                download
+                aria-label="Download original photo"
+              >
+                <span className="viewer-download-mark" aria-hidden="true" />
+                Download
+              </a>}
+              <button
+                className="viewer-icon-button"
+                type="button"
+                aria-label="Close viewer"
+                onClick={() => dialog.current?.close()}
+                ref={closeButton}
+              >
+                <span className="viewer-close-mark" aria-hidden="true" />
+              </button>
+            </div>
           </div>
           <div className="viewer-body">
             {multiple && <button className="viewer-icon-button viewer-nav viewer-previous" type="button"

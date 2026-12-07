@@ -31,8 +31,8 @@ export default function AboutPage() {
             ))}
           </dl>
           <div className="interior-actions">
-            <Link href="/contact" className="primary-button">Contact</Link>
             <Link href="/resume" className="secondary-button">View résumé</Link>
+            <Link href="/contact" className="primary-button">Contact</Link>
           </div>
         </div>
       </div>
