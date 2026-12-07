@@ -717,6 +717,18 @@ dd { margin: 0; text-align: right; font-size: .875rem; }
   line-height: 1.12;
   text-wrap: balance;
 }
+.reel-end-note { display: grid; grid-template-rows: 1fr; }
+.reel-end-note[data-erased="true"] { grid-template-rows: 0fr; }
+.reel-end-note > div { min-height: 0; overflow: hidden; }
+.reel-end-backspace { color: transparent; }
+.reel-end-note[data-erased="false"] .reel-end-backspace::before {
+  position: absolute;
+  width: 1px;
+  height: 1em;
+  margin-top: .18em;
+  background: var(--accent);
+  content: "";
+}
 .reel-end-card p {
   max-width: 48ch;
   margin: 0;

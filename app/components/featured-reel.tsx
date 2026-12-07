@@ -1,8 +1,64 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { portfolio } from "../data/portfolio";
+
+const noteHoldMs = 3000;
+const backspaceBeats = [
+  { until: 2, characters: 1, intervalMs: 95 },
+  { until: 12, characters: 1, intervalMs: 56 },
+  { until: 54, characters: 3, intervalMs: 33 },
+  { until: Infinity, characters: 7, intervalMs: 24 },
+];
+
+function ReelEndNote({ note }: { note: string }) {
+  const [erasedCharacters, setErasedCharacters] = useState(0);
+  const visibleLength = note.length - erasedCharacters;
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    let erased = 0;
+    let timer: number | undefined;
+
+    function backspace() {
+      if (!motion.matches) {
+        setErasedCharacters(0);
+        return;
+      }
+      if (erased >= note.length) return;
+      const beat = backspaceBeats.find(({ until }) => erased < until);
+      if (!beat) return;
+
+      // Leave a beat after erasing the smiley before holding Backspace.
+      const delay = erased === 2 ? 280 : beat.intervalMs;
+      timer = window.setTimeout(() => {
+        erased = Math.min(note.length, beat.until, erased + beat.characters);
+        setErasedCharacters(erased);
+        backspace();
+      }, delay);
+    }
+
+    if (motion.matches) timer = window.setTimeout(backspace, noteHoldMs);
+    return () => window.clearTimeout(timer);
+  }, [note]);
+
+  return (
+    <div className="reel-end-note" data-erased={visibleLength === 0}>
+      <div>
+        <p>
+          <span className="sr-only">{note}</span>
+          <span aria-hidden="true">
+            {note.slice(0, visibleLength)}
+            {erasedCharacters > 0 && (
+              <span className="reel-end-backspace">{note.slice(visibleLength)}</span>
+            )}
+          </span>
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export function FeaturedReel({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
   const SceneHeading = headingLevel === 1 ? "h1" : "h2";
@@ -74,7 +130,7 @@ export function FeaturedReel({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
             <EndHeading id="reel-end-title" className="reel-end-title">
               {scene.endCard.invitation}
             </EndHeading>
-            {note && <p>{note}</p>}
+            {note && <ReelEndNote note={note} />}
             <div className="reel-end-actions">
               <button ref={replay} type="button" className="text-link" onClick={play}
                 aria-describedby="reel-end-title">Replay</button>
